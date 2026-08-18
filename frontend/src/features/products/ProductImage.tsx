@@ -40,7 +40,7 @@ export function ProductImage({
 
   return (
     <div
-      className={`${sizeClass[size]} flex shrink-0 items-center justify-center rounded-lg bg-[#F3F1EB] text-[#8A8A84] ${className}`}
+      className={`${sizeClass[size]} flex shrink-0 items-center justify-center rounded-lg bg-background text-text-muted ${className}`}
       aria-label={`${label} placeholder`}
     >
       <svg

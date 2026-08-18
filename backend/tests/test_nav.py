@@ -382,7 +382,7 @@ def test_view_gallery_button_has_readable_contrast():
     ui = (ROOT / 'frontend' / 'src' / 'components' / 'ui' / 'index.tsx').read_text(encoding='utf-8')
     assert 'variant="onDark"' in home
     assert 'View Gallery' in home
-    assert 'bg-white text-[#0D4F2E]' in ui
+    assert 'bg-white text-primary' in ui
 
 
 def test_pos_page_still_uses_frozen_checkout():

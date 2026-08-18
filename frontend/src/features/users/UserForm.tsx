@@ -155,10 +155,10 @@ export function UserForm({
 
       {showReadOnlyFranchise ? (
         <div className="mb-3">
-          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[.06em] text-text-muted">
             Franchise
           </span>
-          <div className="rounded-lg border border-[#E0DDD5] bg-[#FDFAF4] px-3 py-2.5 text-sm">
+          <div className="rounded-lg border border-border bg-background px-3 py-2.5 text-sm">
             {franchiseLabel}
           </div>
         </div>
@@ -181,17 +181,17 @@ export function UserForm({
       ) : null}
 
       {isSystemAdmin && !employeeMode ? (
-        <p className="mb-4 text-xs text-[#8A8A84]">System admins are not assigned to a franchise.</p>
+        <p className="mb-4 text-xs text-text-muted">System admins are not assigned to a franchise.</p>
       ) : null}
 
       {mode === 'create' && !employeeMode ? (
-        <p className="mb-4 text-xs text-[#8A8A84]">
+        <p className="mb-4 text-xs text-text-muted">
           A secure password setup invite is emailed. Passwords are never stored in profiles or shown
           here.
         </p>
       ) : null}
       {mode === 'create' && employeeMode ? (
-        <p className="mb-4 text-xs text-[#8A8A84]">
+        <p className="mb-4 text-xs text-text-muted">
           Share the User ID and password with the employee offline. Passwords are never stored in
           profiles.
         </p>

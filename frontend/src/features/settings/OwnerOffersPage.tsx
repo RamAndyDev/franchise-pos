@@ -119,8 +119,8 @@ export function OffersPage() {
     <div className="mx-auto max-w-5xl">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">Offers &amp; Discounts</h1>
-          <p className="text-xs text-[#8A8A84]">
+          <h1 className="text-2xl font-bold text-text">Offers &amp; Discounts</h1>
+          <p className="text-xs text-text-muted">
             Create a local offer, or optionally link it to an admin promotion. Customers never see promo codes.
           </p>
         </div>
@@ -155,9 +155,9 @@ export function OffersPage() {
       ) : null}
 
       {items.length ? (
-        <div className="overflow-x-auto rounded-xl border border-[#E0DDD5] bg-white">
+        <div className="ui-table-wrap">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="border-b border-[#E0DDD5] bg-[#FDFAF4] text-[11px] uppercase tracking-[.06em] text-[#8A8A84]">
+            <thead className="border-b border-border bg-background text-[11px] uppercase tracking-[.06em] text-text-muted">
               <tr>
                 <th className="px-4 py-3 font-semibold">Offer</th>
                 <th className="px-4 py-3 font-semibold">Discount</th>
@@ -169,10 +169,10 @@ export function OffersPage() {
             </thead>
             <tbody>
               {items.map((offer) => (
-                <tr key={offer.id} className="border-b border-[#E0DDD5] last:border-0">
+                <tr key={offer.id} className="border-b border-border last:border-0">
                   <td className="px-4 py-3">
                     <div className="font-medium">{offer.name}</div>
-                    {offer.description ? <div className="text-xs text-[#8A8A84]">{offer.description}</div> : null}
+                    {offer.description ? <div className="text-xs text-text-muted">{offer.description}</div> : null}
                   </td>
                   <td className="px-4 py-3">{Number(offer.discount_value).toFixed(0)}%</td>
                   <td className="px-4 py-3 text-xs">

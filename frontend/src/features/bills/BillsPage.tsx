@@ -90,11 +90,11 @@ export function BillsPage() {
   return (
     <div className="mx-auto max-w-6xl">
       <div className="mb-5">
-        <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">Bills / Order History</h1>
-        <p className="mt-1 text-sm text-[#8A8A84]">Completed bills only. Historical totals are never recalculated.</p>
+        <h1 className="text-2xl font-bold text-text">Bills / Order History</h1>
+        <p className="mt-1 text-sm text-text-muted">Completed bills only. Historical totals are never recalculated.</p>
       </div>
 
-      <div className="mb-4 grid gap-3 rounded-xl border border-[#E0DDD5] bg-white p-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="ui-card mb-4 grid gap-3 p-4 md:grid-cols-2 lg:grid-cols-4">
         <Field
           label="Search Bill Number"
           placeholder="RS-0001"
@@ -171,9 +171,9 @@ export function BillsPage() {
 
       {adminReady && items.length > 0 ? (
         <>
-          <div className="overflow-x-auto rounded-xl border border-[#E0DDD5] bg-white">
-            <table className="min-w-full text-left text-sm">
-              <thead className="border-b border-[#E0DDD5] bg-[#FDFAF4] text-[11px] uppercase tracking-[.06em] text-[#8A8A84]">
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead className="border-b border-border bg-background text-[11px] uppercase tracking-[.06em] text-text-muted">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Bill No</th>
                   <th className="px-4 py-3 font-semibold">Date / Time</th>
@@ -188,7 +188,7 @@ export function BillsPage() {
                 {items.map((item) => {
                   const when = formatBillDateTime(item.completed_at || item.created_at);
                   return (
-                    <tr key={item.id} className="border-b border-[#E0DDD5] last:border-b-0">
+                    <tr key={item.id} className="border-b border-border last:border-b-0 hover:bg-primary-light">
                       <td className="px-4 py-3 font-semibold">{item.bill_number}</td>
                       <td className="px-4 py-3">
                         {when.date} {when.time}
@@ -215,7 +215,7 @@ export function BillsPage() {
             </table>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[#8A8A84]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-text-muted">
             <div>
               Page {page} of {pageCount} · {total} bill{total === 1 ? '' : 's'}
             </div>

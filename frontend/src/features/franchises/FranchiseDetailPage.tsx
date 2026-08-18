@@ -53,21 +53,21 @@ export function FranchiseDetailPage() {
   }
 
   const franchise = detailQuery.data;
-  const headerBg = franchise.status === 'ACTIVE' ? '#0D4F2E' : '#8A8A84';
+  const headerBg = franchise.status === 'ACTIVE' ? '#141B3D' : '#667085';
 
   return (
     <div className="mx-auto max-w-4xl">
       <div className="mb-4">
-        <Link to="/franchises" className="text-sm text-[#1A7A4A] hover:underline">
+        <Link to="/franchises" className="text-sm text-accent hover:underline">
           ← Franchise Outlets
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-[10px] border border-[#E0DDD5] bg-white">
+      <div className="overflow-hidden rounded-lg border border-border bg-white">
         <div className="px-5 py-4" style={{ background: headerBg }}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="font-serif text-2xl font-bold text-white">{franchise.name}</h1>
+              <h1 className="text-2xl font-bold text-white">{franchise.name}</h1>
               <p className="mt-1 text-sm text-white/60">
                 {[franchise.city, franchise.tier ? `${franchise.tier} Partner` : null]
                   .filter(Boolean)
@@ -118,15 +118,15 @@ export function FranchiseDetailPage() {
       ) : null}
 
       <section className="mt-6">
-        <h2 className="mb-3 font-serif text-xl font-bold text-[#1A1A18]">Launch Progress</h2>
+        <h2 className="mb-3 text-xl font-bold text-text">Launch Progress</h2>
         {franchise.launch_checklist.length === 0 ? (
           <EmptyState title="No launch checklist items" hint="Checklist seeds when an outlet is created." />
         ) : (
-          <div className="space-y-2 rounded-xl border border-[#E0DDD5] bg-white p-4">
+          <div className="space-y-2 rounded-xl border border-border bg-white p-4">
             {franchise.launch_checklist.map((item) => (
               <label
                 key={item.id}
-                className="flex items-start gap-3 rounded-lg border border-[#E0DDD5] px-3 py-2.5"
+                className="flex items-start gap-3 rounded-lg border border-border px-3 py-2.5"
               >
                 <input
                   type="checkbox"
@@ -141,8 +141,8 @@ export function FranchiseDetailPage() {
                   }
                 />
                 <span>
-                  <span className="block text-sm font-medium text-[#1A1A18]">{item.item_name}</span>
-                  <span className="text-xs text-[#8A8A84]">
+                  <span className="block text-sm font-medium text-text">{item.item_name}</span>
+                  <span className="text-xs text-text-muted">
                     {item.is_completed
                       ? `Completed ${formatDate(item.completed_at)}`
                       : 'Pending'}
@@ -155,15 +155,15 @@ export function FranchiseDetailPage() {
       </section>
 
       <section className="mt-6">
-        <h2 className="mb-3 font-serif text-xl font-bold text-[#1A1A18]">Franchise Application</h2>
+        <h2 className="mb-3 text-xl font-bold text-text">Franchise Application</h2>
         {franchise.applications.length === 0 ? (
           <EmptyState title="No linked application" hint="Converted applications appear here." />
         ) : (
           <div className="space-y-3">
             {franchise.applications.map((app) => (
-              <div key={app.id} className="rounded-xl border border-[#E0DDD5] bg-white p-4">
+              <div key={app.id} className="rounded-xl border border-border bg-white p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-semibold text-[#1A1A18]">{app.applicant_name}</div>
+                  <div className="font-semibold text-text">{app.applicant_name}</div>
                   <Badge tone="navy">{app.status}</Badge>
                 </div>
                 <div className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
@@ -173,7 +173,7 @@ export function FranchiseDetailPage() {
                   <Info label="Investment" value={app.investment_range} />
                 </div>
                 {app.message ? (
-                  <p className="mt-2 text-sm text-[#4A4A46]">{app.message}</p>
+                  <p className="mt-2 text-sm text-text-muted">{app.message}</p>
                 ) : null}
               </div>
             ))}
@@ -182,13 +182,13 @@ export function FranchiseDetailPage() {
       </section>
 
       <section className="mt-6 mb-8">
-        <h2 className="mb-3 font-serif text-xl font-bold text-[#1A1A18]">Payment Status</h2>
+        <h2 className="mb-3 text-xl font-bold text-text">Payment Status</h2>
         {franchise.payments.length === 0 ? (
           <EmptyState title="No payments recorded" />
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[#E0DDD5] bg-white">
-            <table className="min-w-full text-left text-sm">
-              <thead className="border-b border-[#E0DDD5] bg-[#FDFAF4] text-[11px] uppercase tracking-[.06em] text-[#8A8A84]">
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead className="border-b border-border bg-background text-[11px] uppercase tracking-[.06em] text-text-muted">
                 <tr>
                   <th className="px-4 py-3">Amount</th>
                   <th className="px-4 py-3">Status</th>
@@ -199,7 +199,7 @@ export function FranchiseDetailPage() {
               </thead>
               <tbody>
                 {franchise.payments.map((payment) => (
-                  <tr key={payment.id} className="border-b border-[#E0DDD5] last:border-b-0">
+                  <tr key={payment.id} className="border-b border-border last:border-b-0 hover:bg-primary-light">
                     <td className="px-4 py-3">
                       {payment.currency} {Number(payment.amount).toLocaleString('en-IN')}
                     </td>
@@ -231,8 +231,8 @@ export function FranchiseDetailPage() {
 function Info({ label, value }: { label: string; value: string | null | undefined }) {
   return (
     <div>
-      <div className="text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">{label}</div>
-      <div className="mt-1 text-sm text-[#1A1A18]">{value || '—'}</div>
+      <div className="text-[11px] font-semibold uppercase tracking-[.06em] text-text-muted">{label}</div>
+      <div className="mt-1 text-sm text-text">{value || '—'}</div>
     </div>
   );
 }

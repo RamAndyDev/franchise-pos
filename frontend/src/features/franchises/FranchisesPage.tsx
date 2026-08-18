@@ -165,8 +165,8 @@ export function FranchisesPage() {
     <div className="mx-auto max-w-5xl">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">Franchise Outlets</h1>
-          <p className="text-xs text-[#8A8A84]">
+          <h1 className="text-2xl font-bold text-text">Franchise Outlets</h1>
+          <p className="text-xs text-text-muted">
             {listQuery.isLoading ? 'Loading…' : `${activeCount} active`}
           </p>
         </div>
@@ -178,12 +178,12 @@ export function FranchisesPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search outlets by name, city, code, or owner email"
-          className="w-full rounded-lg border border-[#E0DDD5] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1A7A4A]"
+          className="w-full ui-input"
         />
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as FranchiseStatus | '')}
-          className="w-full rounded-lg border border-[#E0DDD5] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1A7A4A]"
+          className="w-full ui-input"
         >
           <option value="">All statuses</option>
           {FRANCHISE_STATUSES.map((status) => (
@@ -218,9 +218,9 @@ export function FranchisesPage() {
       ) : null}
 
       {!listQuery.isLoading && items.length > 0 ? (
-        <div className="overflow-x-auto rounded-xl border border-[#E0DDD5] bg-white">
-          <table className="min-w-full text-left text-sm">
-            <thead className="border-b border-[#E0DDD5] bg-[#FDFAF4] text-[11px] uppercase tracking-[.06em] text-[#8A8A84]">
+        <div className="ui-table-wrap">
+          <table className="ui-table">
+            <thead className="border-b border-border bg-background text-[11px] uppercase tracking-[.06em] text-text-muted">
               <tr>
                 <th className="px-4 py-3 font-semibold">Outlet</th>
                 <th className="px-4 py-3 font-semibold">Tier</th>
@@ -234,21 +234,21 @@ export function FranchisesPage() {
             </thead>
             <tbody>
               {items.map((item) => (
-                <tr key={item.id} className="border-b border-[#E0DDD5] last:border-b-0">
+                <tr key={item.id} className="border-b border-border last:border-b-0 hover:bg-primary-light">
                   <td className="px-4 py-3">
                     <Link
                       to={`/franchises/${item.id}`}
-                      className="font-semibold text-[#1A7A4A] hover:underline"
+                      className="font-semibold text-accent hover:underline"
                     >
                       {item.name}
                     </Link>
-                    <div className="text-xs text-[#8A8A84]">
+                    <div className="text-xs text-text-muted">
                       {[item.city, item.tier ? `${item.tier} Partner` : null]
                         .filter(Boolean)
                         .join(' · ')}
                     </div>
                     {item.address ? (
-                      <div className="mt-0.5 text-[11px] text-[#8A8A84]">{item.address}</div>
+                      <div className="mt-0.5 text-[11px] text-text-muted">{item.address}</div>
                     ) : null}
                   </td>
                   <td className="px-4 py-3">{item.tier ?? '—'}</td>
@@ -257,7 +257,7 @@ export function FranchisesPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div>{item.owner?.full_name ?? 'Unassigned'}</div>
-                    <div className="text-xs text-[#8A8A84]">{item.owner_email ?? '—'}</div>
+                    <div className="text-xs text-text-muted">{item.owner_email ?? '—'}</div>
                   </td>
                   <td className="px-4 py-3">{item.payment_status ?? '—'}</td>
                   <td className="px-4 py-3">
@@ -282,7 +282,7 @@ export function FranchisesPage() {
                         Owner
                       </Button>
                       <select
-                        className="rounded-lg border border-[#E0DDD5] px-2 py-1 text-xs"
+                        className="rounded-lg border border-border px-2 py-1 text-xs"
                         value=""
                         onChange={(e) => {
                           const next = e.target.value as FranchiseStatus;
@@ -314,12 +314,12 @@ export function FranchisesPage() {
               key={`card-${item.id}`}
               type="button"
               onClick={() => navigate(`/franchises/${item.id}`)}
-              className="overflow-hidden rounded-[10px] border border-[#E0DDD5] bg-white text-left"
+              className="overflow-hidden rounded-lg border border-border bg-white text-left"
             >
               <div
                 className="px-3 py-2.5"
                 style={{
-                  background: item.status === 'ACTIVE' ? '#0D4F2E' : '#8A8A84',
+                  background: item.status === 'ACTIVE' ? '#141B3D' : '#667085',
                 }}
               >
                 <div className="text-[13px] font-bold text-white">{item.name}</div>
@@ -329,22 +329,22 @@ export function FranchisesPage() {
               </div>
               <div className="px-3 py-2.5">
                 <div className="mb-2 grid grid-cols-2 gap-2">
-                  <div className="rounded-md bg-[#FDFAF4] p-2 text-center">
-                    <div className="font-serif text-[15px] font-bold text-[#1A7A4A]">
+                  <div className="rounded-md bg-background p-2 text-center">
+                    <div className="text-[15px] font-bold text-accent">
                       {statusLabel(item.status)}
                     </div>
-                    <div className="text-[9px] uppercase tracking-[.05em] text-[#8A8A84]">Status</div>
+                    <div className="text-[9px] uppercase tracking-[.05em] text-text-muted">Status</div>
                   </div>
-                  <div className="rounded-md bg-[#FDFAF4] p-2 text-center">
-                    <div className="font-serif text-[15px] font-bold text-[#E8621A]">
+                  <div className="rounded-md bg-background p-2 text-center">
+                    <div className="text-[15px] font-bold text-warning">
                       {item.launch_progress_total
                         ? `${item.launch_progress_completed}/${item.launch_progress_total}`
                         : '—'}
                     </div>
-                    <div className="text-[9px] uppercase tracking-[.05em] text-[#8A8A84]">Launch</div>
+                    <div className="text-[9px] uppercase tracking-[.05em] text-text-muted">Launch</div>
                   </div>
                 </div>
-                <div className="text-[10px] text-[#8A8A84]">{item.address || 'No address'}</div>
+                <div className="text-[10px] text-text-muted">{item.address || 'No address'}</div>
               </div>
             </button>
           ))}
@@ -377,7 +377,7 @@ export function FranchisesPage() {
 
       {statusTarget ? (
         <Modal title="Confirm status change" onClose={() => setStatusTarget(null)}>
-          <p className="mb-4 text-sm text-[#4A4A46]">
+          <p className="mb-4 text-sm text-text-muted">
             Change <strong>{statusTarget.franchise.name}</strong> from{' '}
             <strong>{statusLabel(statusTarget.franchise.status)}</strong> to{' '}
             <strong>{statusLabel(statusTarget.next)}</strong>?
@@ -407,7 +407,7 @@ export function FranchisesPage() {
           title={ownerMode === 'create' ? 'Create Franchise Owner' : 'Assign Franchise Owner'}
           onClose={() => setOwnerTarget(null)}
         >
-          <p className="mb-3 text-sm text-[#4A4A46]">
+          <p className="mb-3 text-sm text-text-muted">
             Manage owner for <strong>{ownerTarget.name}</strong>. Passwords are never stored in
             profiles or shown in this UI.
           </p>
@@ -449,7 +449,7 @@ export function FranchisesPage() {
                 value={ownerPhone}
                 onChange={(e) => setOwnerPhone(e.target.value)}
               />
-              <p className="mb-4 text-xs text-[#8A8A84]">
+              <p className="mb-4 text-xs text-text-muted">
                 Supabase Auth will email a secure password setup / invite link. No permanent
                 password is displayed here.
               </p>

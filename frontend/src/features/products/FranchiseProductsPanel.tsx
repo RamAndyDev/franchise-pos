@@ -114,8 +114,8 @@ export function FranchiseProductsPanel({ franchiseId }: { franchiseId: string })
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-serif text-lg font-bold text-[#1A1A18]">Menu & pricing</h2>
-          <p className="text-xs text-[#8A8A84]">
+          <h2 className="text-lg font-bold text-text">Menu & pricing</h2>
+          <p className="text-xs text-text-muted">
             {items.length} assigned · selling price is franchise-specific
           </p>
         </div>
@@ -145,13 +145,13 @@ export function FranchiseProductsPanel({ franchiseId }: { franchiseId: string })
           hint="Assign catalog items and set franchise selling prices."
         />
       ) : (
-        <div className="overflow-hidden rounded-[10px] border border-[#E0DDD5] bg-white">
+        <div className="overflow-hidden rounded-lg border border-border bg-white">
           {items.map((item, idx) => (
             <div
               key={item.id}
               className="flex flex-wrap items-center gap-3 px-4 py-3"
               style={{
-                borderBottom: idx < items.length - 1 ? '1px solid #E0DDD5' : undefined,
+                borderBottom: idx < items.length - 1 ? '1px solid #E5E7EB' : undefined,
                 opacity: item.is_active && item.product_is_active ? 1 : 0.5,
               }}
             >
@@ -159,7 +159,7 @@ export function FranchiseProductsPanel({ franchiseId }: { franchiseId: string })
               <div className="min-w-0 flex-1">
                 <Link
                   to={`/products/${item.product_id}`}
-                  className="text-sm font-medium text-[#1A1A18] hover:text-[#1A7A4A]"
+                  className="text-sm font-medium text-text hover:text-accent"
                 >
                   {item.product_name}
                 </Link>
@@ -169,17 +169,17 @@ export function FranchiseProductsPanel({ franchiseId }: { franchiseId: string })
                 >
                   {item.category_name ?? '—'}
                 </div>
-                <div className="text-[11px] text-[#8A8A84]">
+                <div className="text-[11px] text-text-muted">
                   Master {formatINR(item.master_price)}
                   {!item.product_is_active ? ' · globally Hidden' : ''}
                   {!item.available_for_pos ? ' · not available for POS' : ''}
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-[10px] uppercase tracking-[.05em] text-[#8A8A84]">
+                <div className="text-[10px] uppercase tracking-[.05em] text-text-muted">
                   Selling price
                 </div>
-                <div className="font-serif text-base font-bold text-[#1A7A4A]">
+                <div className="text-base font-bold text-accent">
                   {formatINR(item.selling_price)}
                 </div>
               </div>
@@ -201,10 +201,10 @@ export function FranchiseProductsPanel({ franchiseId }: { franchiseId: string })
                     is_active: !item.is_active,
                   })
                 }
-                className="rounded-md border border-[#E0DDD5] px-2.5 py-1 text-[11px] font-semibold"
+                className="rounded-md border border-border px-2.5 py-1 text-[11px] font-semibold"
                 style={{
-                  background: item.is_active ? '#E6F4EC' : '#FDFAF4',
-                  color: item.is_active ? '#1A7A4A' : '#8A8A84',
+                  background: item.is_active ? '#EEF1FF' : '#F6F7FB',
+                  color: item.is_active ? '#1E2A5A' : '#667085',
                 }}
               >
                 {item.is_active ? 'Assignment Active' : 'Assignment Hidden'}
@@ -242,7 +242,7 @@ export function FranchiseProductsPanel({ franchiseId }: { franchiseId: string })
             error={sellingPrice ? sellingPriceError(sellingPrice, selectedMaster) ?? undefined : undefined}
             onChange={(e) => setSellingPrice(e.target.value)}
           />
-          <label className="mb-3 flex items-center gap-2 text-sm text-[#4A4A46]">
+          <label className="mb-3 flex items-center gap-2 text-sm text-text-muted">
             <input
               type="checkbox"
               checked={assignActive}
@@ -250,7 +250,7 @@ export function FranchiseProductsPanel({ franchiseId }: { franchiseId: string })
             />
             Assignment Active (uncheck to hide from this franchise POS)
           </label>
-          <p className="mb-3 text-[11px] text-[#8A8A84]">
+          <p className="mb-3 text-[11px] text-text-muted">
             Must be greater than 0 and strictly less than the master price
             {selectedMaster != null ? ` (${formatINR(selectedMaster)})` : ''}.
           </p>
@@ -274,7 +274,7 @@ export function FranchiseProductsPanel({ franchiseId }: { franchiseId: string })
 
       {editRow ? (
         <Modal title="Edit selling price" onClose={() => setEditRow(null)}>
-          <p className="mb-3 text-sm text-[#5C5C56]">
+          <p className="mb-3 text-sm text-text-muted">
             {editRow.product_name} · Master {formatINR(editRow.master_price)}
           </p>
           <Field
@@ -286,7 +286,7 @@ export function FranchiseProductsPanel({ franchiseId }: { franchiseId: string })
             error={sellingPriceError(editPrice, editRow.master_price) ?? undefined}
             onChange={(e) => setEditPrice(e.target.value)}
           />
-          <p className="mb-3 text-[11px] text-[#8A8A84]">
+          <p className="mb-3 text-[11px] text-text-muted">
             Must be greater than 0 and strictly less than the master price.
           </p>
           <div className="flex justify-end gap-2">

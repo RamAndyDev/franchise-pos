@@ -139,8 +139,8 @@ export function AdminGalleryPage() {
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-serif text-3xl font-bold">Gallery Management</h1>
-          <p className="mt-1 text-sm text-[#8A8A84]">Brand-level images, videos, and testimonials for the public website.</p>
+          <h1 className="text-3xl font-bold">Gallery Management</h1>
+          <p className="mt-1 text-sm text-text-muted">Brand-level images, videos, and testimonials for the public website.</p>
         </div>
         <Button onClick={() => { setForm(emptyForm()); setImageFile(null); setShowCreate(true); }}>
           Add item
@@ -157,7 +157,7 @@ export function AdminGalleryPage() {
             type="button"
             onClick={() => setFilter(key)}
             className={`min-h-11 rounded-full px-3 text-sm font-semibold ${
-              filter === key ? 'bg-[#0D4F2E] text-white' : 'border border-[#E0DDD5] bg-white text-[#4A4A46]'
+              filter === key ? 'bg-primary-dark text-white' : 'border border-border bg-white text-text-muted'
             }`}
           >
             {key === 'ALL' ? 'Active' : key.charAt(0) + key.slice(1).toLowerCase()}
@@ -175,7 +175,7 @@ export function AdminGalleryPage() {
 
       <div className="space-y-3">
         {items.map((item) => (
-          <article key={item.id} className="rounded-xl border border-[#E0DDD5] bg-white p-4">
+          <article key={item.id} className="rounded-xl border border-border bg-white p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -184,9 +184,9 @@ export function AdminGalleryPage() {
                   {item.is_archived ? <Badge tone="amber">Archived</Badge> : null}
                 </div>
                 <h2 className="font-semibold">{item.title || '(untitled)'}</h2>
-                {item.caption ? <p className="mt-1 text-sm text-[#4A4A46]">{item.caption}</p> : null}
-                {item.author_name ? <p className="mt-1 text-xs text-[#8A8A84]">{item.author_name}</p> : null}
-                <p className="mt-1 text-xs text-[#8A8A84]">Order {item.display_order}</p>
+                {item.caption ? <p className="mt-1 text-sm text-text-muted">{item.caption}</p> : null}
+                {item.author_name ? <p className="mt-1 text-xs text-text-muted">{item.author_name}</p> : null}
+                <p className="mt-1 text-xs text-text-muted">Order {item.display_order}</p>
                 {item.media_type === 'IMAGE' && item.media_url ? (
                   <img src={item.media_url} alt={item.title || 'Gallery image'} className="mt-3 h-28 rounded-lg object-cover" />
                 ) : null}
@@ -315,7 +315,7 @@ function GalleryForm({
         />
       ) : null}
       <label className="mb-3 block">
-        <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+        <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[.06em] text-text-muted">
           {type === 'TESTIMONIAL' ? 'Quote' : 'Caption'}
         </span>
         <textarea
@@ -323,7 +323,7 @@ function GalleryForm({
           rows={4}
           value={form.caption}
           onChange={(e) => setForm({ ...form, caption: e.target.value })}
-          className="w-full rounded-lg border border-[#E0DDD5] px-3 py-2.5 text-sm outline-none focus:border-[#1A7A4A]"
+          className="w-full ui-input"
         />
       </label>
       {type === 'VIDEO' ? (
@@ -337,7 +337,7 @@ function GalleryForm({
       ) : null}
       {type === 'IMAGE' ? (
         <label className="mb-3 block">
-          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[.06em] text-text-muted">
             Image (JPEG, PNG, WEBP)
           </span>
           <input
@@ -348,7 +348,7 @@ function GalleryForm({
           {existingUrl ? (
             <img src={existingUrl} alt="Current" className="mt-2 h-24 rounded-lg object-cover" />
           ) : null}
-          {imageFile ? <p className="mt-1 text-xs text-[#8A8A84]">{imageFile.name}</p> : null}
+          {imageFile ? <p className="mt-1 text-xs text-text-muted">{imageFile.name}</p> : null}
         </label>
       ) : null}
       <Field

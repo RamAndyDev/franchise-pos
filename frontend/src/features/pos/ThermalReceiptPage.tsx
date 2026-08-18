@@ -67,7 +67,7 @@ export function ThermalReceiptPage() {
     return (
       <div className="p-6">
         <ErrorBanner message={apiErrorMessage(orderQuery.error, 'Unable to load receipt.')} />
-        <Link to={fromBills ? '/bills' : '/pos'} className="mt-4 inline-block text-sm text-[#1A7A4A]">
+        <Link to={fromBills ? '/bills' : '/pos'} className="mt-4 inline-block text-sm ui-link">
           {fromBills ? 'Back to Bills' : 'Back to POS'}
         </Link>
       </div>
@@ -80,9 +80,9 @@ export function ThermalReceiptPage() {
     .join(', ');
 
   return (
-    <div className="thermal-receipt-page min-h-screen bg-[#FDFAF4]">
+    <div className="thermal-receipt-page min-h-screen bg-background">
       <div className="thermal-receipt-actions no-print mx-auto flex max-w-[420px] items-center justify-between gap-3 px-4 py-4">
-        <Link to={fromBills ? '/bills' : '/pos'} className="text-sm text-[#1A7A4A]">
+        <Link to={fromBills ? '/bills' : '/pos'} className="text-sm ui-link">
           {fromBills ? '← Back to Bills' : '← Back to POS'}
         </Link>
         <Button size="sm" onClick={() => window.print()}>

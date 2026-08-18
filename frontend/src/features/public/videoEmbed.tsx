@@ -72,7 +72,7 @@ export function VideoEmbedFrame({ url, title }: { url: string; title: string }) 
       href={embed.href}
       target="_blank"
       rel="noreferrer noopener"
-      className="flex h-full items-center justify-center bg-[#0D4F2E] px-4 text-center text-sm font-semibold text-white"
+      className="flex h-full items-center justify-center bg-primary-dark px-4 text-center text-sm font-semibold text-white"
     >
       Watch video
     </a>

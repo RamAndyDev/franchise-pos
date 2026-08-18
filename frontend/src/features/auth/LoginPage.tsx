@@ -3,6 +3,8 @@ import { Link, Navigate } from 'react-router-dom';
 
 import { useAuth } from './AuthProvider';
 import { staffLandingPath } from './nav';
+import { AuthShell } from '../../components/layout/AuthShell';
+import { Button, ErrorBanner, Field } from '../../components/ui';
 import { useDocumentMeta } from '../../components/seo/useDocumentMeta';
 import { APP_NAME } from '../../config/branding';
 
@@ -34,71 +36,46 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0D4F2E] p-5">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center text-white">
-          <div className="font-serif text-5xl font-bold">{APP_NAME}</div>
-          <div className="mt-2 text-xs uppercase tracking-[.2em] text-white/45">
-            Billing & Management System
+    <AuthShell title="Staff Login">
+      <form onSubmit={onSubmit}>
+        {formError ? (
+          <div className="mb-4">
+            <ErrorBanner message={formError} />
           </div>
+        ) : null}
+
+        <Field
+          label="Email/User ID"
+          name="identifier"
+          required
+          type="text"
+          autoComplete="username"
+          value={identifier}
+          onChange={(event) => setIdentifier(event.target.value)}
+          placeholder="Enter email or user ID"
+        />
+
+        <Field
+          label="Password"
+          name="password"
+          required
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          placeholder="Enter password"
+        />
+
+        <div className="mb-6 text-right">
+          <Link to="/forgot-password" className="ui-link text-sm">
+            Forgot password?
+          </Link>
         </div>
 
-        <form
-          onSubmit={onSubmit}
-          className="rounded-2xl bg-white p-7 shadow-2xl"
-        >
-          <h1 className="mb-6 text-xl font-bold">Staff Login</h1>
-
-          {formError ? (
-            <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              {formError}
-            </div>
-          ) : null}
-
-          <label className="mb-4 block text-xs font-semibold uppercase tracking-wide text-[#8A8A84]">
-            Email/User ID
-            <input
-              required
-              type="text"
-              autoComplete="username"
-              value={identifier}
-              onChange={(event) => setIdentifier(event.target.value)}
-              className="mt-2 w-full rounded-lg border border-[#E0DDD5] px-3 py-3 outline-none focus:border-[#1A7A4A]"
-              placeholder="Enter email or user ID"
-            />
-          </label>
-
-          <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-[#8A8A84]">
-            Password
-            <input
-              required
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="mt-2 w-full rounded-lg border border-[#E0DDD5] px-3 py-3 outline-none focus:border-[#1A7A4A]"
-              placeholder="Enter password"
-            />
-          </label>
-
-          <div className="mb-6 text-right">
-            <Link
-              to="/forgot-password"
-              className="text-sm text-[#1A7A4A] hover:underline"
-            >
-              Forgot password?
-            </Link>
-          </div>
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-[#1A7A4A] py-3 font-semibold text-white disabled:opacity-60"
-          >
-            {submitting ? 'Signing in…' : 'Sign In →'}
-          </button>
-        </form>
-      </div>
-    </div>
+        <Button type="submit" disabled={submitting} className="w-full min-h-11">
+          {submitting ? 'Signing in…' : 'Sign In'}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }

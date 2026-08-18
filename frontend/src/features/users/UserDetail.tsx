@@ -13,40 +13,40 @@ export function UserDetail({
   return (
     <dl className="grid gap-3 text-sm sm:grid-cols-2">
       <div>
-        <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Name</dt>
+        <dt className="text-xs uppercase tracking-wide text-text-muted">Name</dt>
         <dd className="mt-1 font-medium">{user.full_name}</dd>
       </div>
       {user.role === 'EMPLOYEE' ? (
         <div>
-          <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">User ID</dt>
+          <dt className="text-xs uppercase tracking-wide text-text-muted">User ID</dt>
           <dd className="mt-1 font-medium">{employeeUserIdLabel(user.login_id)}</dd>
         </div>
       ) : (
         <div>
-          <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Email</dt>
+          <dt className="text-xs uppercase tracking-wide text-text-muted">Email</dt>
           <dd className="mt-1 font-medium">{user.email ?? '—'}</dd>
         </div>
       )}
       <div>
-        <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Phone</dt>
+        <dt className="text-xs uppercase tracking-wide text-text-muted">Phone</dt>
         <dd className="mt-1 font-medium">{user.phone ?? '—'}</dd>
       </div>
       <div>
-        <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Role</dt>
+        <dt className="text-xs uppercase tracking-wide text-text-muted">Role</dt>
         <dd className="mt-1">
           <Badge tone={roleTone(user.role)}>{roleLabel(user.role)}</Badge>
         </dd>
       </div>
       {showFranchise ? (
         <div>
-          <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Franchise</dt>
+          <dt className="text-xs uppercase tracking-wide text-text-muted">Franchise</dt>
           <dd className="mt-1 font-medium">
             {user.role === 'SYSTEM_ADMIN' ? 'None' : (user.franchise_name ?? '—')}
           </dd>
         </div>
       ) : null}
       <div>
-        <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Status</dt>
+        <dt className="text-xs uppercase tracking-wide text-text-muted">Status</dt>
         <dd className="mt-1">
           <Badge tone={user.is_active ? 'green' : 'muted'}>
             {user.is_active ? 'Active' : 'Inactive'}
@@ -54,7 +54,7 @@ export function UserDetail({
         </dd>
       </div>
       <div>
-        <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Created</dt>
+        <dt className="text-xs uppercase tracking-wide text-text-muted">Created</dt>
         <dd className="mt-1 font-medium">{formatDate(user.created_at)}</dd>
       </div>
     </dl>

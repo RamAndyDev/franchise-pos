@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from '../../config/branding';
 import { PUBLIC_NAV } from '../../features/auth/nav';
+import { Button } from '../ui';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 
 export function PublicLayout() {
@@ -23,16 +24,15 @@ export function PublicLayout() {
   }, [open]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FDFAF4] text-[#1A1A18]">
+    <div className="flex min-h-screen flex-col bg-background text-text">
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <header className="sticky top-0 z-30 border-b border-[#E0DDD5]/80 bg-[#FDFAF4]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-border/80 bg-surface/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link to="/" className="group flex min-h-11 items-center gap-2" aria-label={`${APP_NAME} home`}>
-            <span className="font-serif text-2xl font-bold tracking-tight text-[#0D4F2E] sm:text-[1.7rem]">
-              {APP_NAME}
-            </span>
+          <Link to="/" className="group flex min-h-11 items-center gap-2.5" aria-label={`${APP_NAME} home`}>
+            <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-md" width={32} height={32} />
+            <span className="text-lg font-bold tracking-tight text-primary sm:text-xl">{APP_NAME}</span>
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -43,22 +43,24 @@ export function PublicLayout() {
                 end={item.path === '/'}
                 className={({ isActive }) =>
                   [
-                    'rounded-full px-3.5 py-2 text-sm font-medium transition',
-                    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A7A4A]',
+                    'rounded-md px-3.5 py-2 text-sm font-medium transition',
                     isActive
-                      ? 'bg-[#0D4F2E] text-white'
-                      : 'text-[#4A4A46] hover:bg-[#E6F4EC] hover:text-[#0D4F2E]',
+                      ? 'bg-primary text-white'
+                      : 'text-text-muted hover:bg-primary-light hover:text-primary',
                   ].join(' ')
                 }
               >
                 {item.label}
               </NavLink>
             ))}
+            <Link to="/login" className="ml-2">
+              <Button size="sm">Staff login</Button>
+            </Link>
           </nav>
 
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-[#0D4F2E] lg:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-primary lg:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -76,7 +78,7 @@ export function PublicLayout() {
         </div>
 
         {open ? (
-          <div className="border-t border-[#E0DDD5] bg-[#FDFAF4] lg:hidden" id={menuId}>
+          <div className="border-t border-border bg-surface lg:hidden" id={menuId}>
             <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 sm:px-6" aria-label="Mobile">
               {PUBLIC_NAV.map((item) => (
                 <NavLink
@@ -86,15 +88,21 @@ export function PublicLayout() {
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
                     [
-                      'rounded-xl px-4 py-3 text-base font-medium',
-                      'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A7A4A]',
-                      isActive ? 'bg-[#0D4F2E] text-white' : 'text-[#1A1A18] hover:bg-[#E6F4EC]',
+                      'rounded-md px-4 py-3 text-base font-medium',
+                      isActive ? 'bg-primary text-white' : 'text-text hover:bg-primary-light',
                     ].join(' ')
                   }
                 >
                   {item.label}
                 </NavLink>
               ))}
+              <Link
+                to="/login"
+                onClick={() => setOpen(false)}
+                className="mt-1 rounded-md bg-primary px-4 py-3 text-base font-semibold text-white"
+              >
+                Staff login
+              </Link>
             </nav>
           </div>
         ) : null}
@@ -104,10 +112,13 @@ export function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="mt-auto border-t border-[#E0DDD5] bg-[#0D4F2E] text-white">
+      <footer className="mt-auto border-t border-border bg-primary-dark text-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
           <div>
-            <div className="font-serif text-2xl font-bold">{APP_NAME}</div>
+            <div className="flex items-center gap-2.5">
+              <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-md" width={32} height={32} />
+              <div className="text-lg font-bold">{APP_NAME}</div>
+            </div>
             <p className="mt-2 text-sm text-white/70">{APP_TAGLINE}</p>
             <p className="mt-1 text-sm text-white/55">{APP_DESCRIPTION}</p>
           </div>
@@ -124,7 +135,7 @@ export function PublicLayout() {
             </ul>
           </nav>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[.14em] text-white/45">Visit</div>
+            <div className="text-xs font-semibold uppercase tracking-[.14em] text-white/45">Operations</div>
             <p className="mt-3 text-sm text-white/70">Staff and POS access for franchise operations.</p>
             <p className="mt-6 text-xs text-white/40">
               <Link to="/login" className="hover:text-white/70">

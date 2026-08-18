@@ -44,8 +44,8 @@ export function DailySalesPage() {
     <div className="mx-auto max-w-[860px]">
       <div className="mb-3.5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-serif text-xl font-bold text-[#1A1A18]">Daily Sales</h1>
-          <p className="text-xs text-[#8A8A84]">{formatSalesDate(displayDate)}</p>
+          <h1 className="text-xl font-bold text-text">Daily Sales</h1>
+          <p className="text-xs text-text-muted">{formatSalesDate(displayDate)}</p>
         </div>
         <div className="w-full max-w-[220px]">
           <Field
@@ -72,24 +72,24 @@ export function DailySalesPage() {
             <StatCard label="Average Bill" value={formatINR(data.summary.average_bill)} color="navy" />
           </div>
 
-          <div className="mb-3.5 rounded-[10px] border border-[#E0DDD5] bg-white p-3.5">
-            <div className="mb-2 text-[13px] font-semibold text-[#1A1A18]">Payment Summary</div>
-            <div className="flex justify-between border-b border-[#E0DDD5] py-1.5 text-xs">
-              <span className="text-[#4A4A46]">{paymentLabel('CASH')}</span>
-              <span className="font-semibold text-[#1A1A18]">{formatINR(data.payments.cash)}</span>
+          <div className="mb-3.5 rounded-lg border border-border bg-white p-3.5">
+            <div className="mb-2 text-[13px] font-semibold text-text">Payment Summary</div>
+            <div className="flex justify-between border-b border-border py-1.5 text-xs">
+              <span className="text-text-muted">{paymentLabel('CASH')}</span>
+              <span className="font-semibold text-text">{formatINR(data.payments.cash)}</span>
             </div>
-            <div className="flex justify-between border-b border-[#E0DDD5] py-1.5 text-xs">
-              <span className="text-[#4A4A46]">{paymentLabel('UPI')}</span>
-              <span className="font-semibold text-[#1A1A18]">{formatINR(data.payments.upi)}</span>
+            <div className="flex justify-between border-b border-border py-1.5 text-xs">
+              <span className="text-text-muted">{paymentLabel('UPI')}</span>
+              <span className="font-semibold text-text">{formatINR(data.payments.upi)}</span>
             </div>
             <div className="flex justify-between py-1.5 text-xs">
-              <span className="text-[#4A4A46]">{paymentLabel('CARD')}</span>
-              <span className="font-semibold text-[#1A1A18]">{formatINR(data.payments.card)}</span>
+              <span className="text-text-muted">{paymentLabel('CARD')}</span>
+              <span className="font-semibold text-text">{formatINR(data.payments.card)}</span>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[10px] border border-[#E0DDD5] bg-white">
-            <div className="border-b border-[#E0DDD5] px-3.5 py-2.5 text-[13px] font-semibold text-[#1A1A18]">
+          <div className="overflow-hidden rounded-lg border border-border bg-white">
+            <div className="border-b border-border px-3.5 py-2.5 text-[13px] font-semibold text-text">
               Bills
             </div>
             {bills.length === 0 ? (
@@ -98,8 +98,8 @@ export function DailySalesPage() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="min-w-full text-left text-sm">
-                  <thead className="border-b border-[#E0DDD5] bg-[#FDFAF4] text-[11px] uppercase tracking-[.06em] text-[#8A8A84]">
+                <table className="ui-table">
+                  <thead className="border-b border-border bg-background text-[11px] uppercase tracking-[.06em] text-text-muted">
                     <tr>
                       <th className="px-4 py-3 font-semibold">Bill</th>
                       <th className="px-4 py-3 font-semibold">Time</th>
@@ -112,7 +112,7 @@ export function DailySalesPage() {
                     {bills.map((bill) => {
                       const when = formatBillDateTime(bill.completed_at);
                       return (
-                        <tr key={bill.id} className="border-b border-[#E0DDD5] last:border-b-0">
+                        <tr key={bill.id} className="border-b border-border last:border-b-0 hover:bg-primary-light">
                           <td className="px-4 py-3 font-semibold">{bill.bill_number}</td>
                           <td className="px-4 py-3">{when.time}</td>
                           <td className="px-4 py-3">

@@ -127,8 +127,8 @@ export function UsersPage() {
     <div className="mx-auto max-w-6xl">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">User Management</h1>
-          <p className="text-xs text-[#8A8A84]">
+          <h1 className="text-2xl font-bold text-text">User Management</h1>
+          <p className="text-xs text-text-muted">
             {listQuery.isLoading ? 'Loading…' : `${listQuery.data?.total ?? 0} users`}
           </p>
         </div>
@@ -141,10 +141,10 @@ export function UsersPage() {
             key={tab.id || 'all'}
             type="button"
             onClick={() => setRoleFilter(tab.id)}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
+            className={`rounded-md px-3 py-1.5 text-xs font-semibold ${
               roleFilter === tab.id
-                ? 'bg-[#0D4F2E] text-white'
-                : 'bg-white text-[#4A4A46] ring-1 ring-[#E0DDD5]'
+                ? 'bg-primary-dark text-white'
+                : 'bg-white text-text-muted ring-1 ring-border'
             }`}
           >
             {tab.label}
@@ -156,7 +156,7 @@ export function UsersPage() {
         value={search}
         onChange={(event) => setSearch(event.target.value)}
         placeholder="Search by name, email, phone, or franchise"
-        className="mb-4 w-full rounded-lg border border-[#E0DDD5] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1A7A4A]"
+        className="mb-4 w-full ui-input"
       />
 
       {feedback ? (
@@ -180,9 +180,9 @@ export function UsersPage() {
       ) : null}
 
       {!listQuery.isLoading && items.length > 0 ? (
-        <div className="overflow-x-auto rounded-xl border border-[#E0DDD5] bg-white">
-          <table className="min-w-full text-left text-sm">
-            <thead className="border-b border-[#E0DDD5] bg-[#FDFAF4] text-[11px] uppercase tracking-[.06em] text-[#8A8A84]">
+        <div className="ui-table-wrap">
+          <table className="ui-table">
+            <thead className="border-b border-border bg-background text-[11px] uppercase tracking-[.06em] text-text-muted">
               <tr>
                 <th className="px-4 py-3 font-semibold">Name</th>
                 <th className="px-4 py-3 font-semibold">Email</th>
@@ -195,7 +195,7 @@ export function UsersPage() {
             </thead>
             <tbody>
               {items.map((item) => (
-                <tr key={item.id} className="border-b border-[#E0DDD5] last:border-b-0">
+                <tr key={item.id} className="border-b border-border last:border-b-0 hover:bg-primary-light">
                   <td className="px-4 py-3 font-semibold">{item.full_name}</td>
                   <td className="px-4 py-3">{item.email ?? '—'}</td>
                   <td className="px-4 py-3">
@@ -270,7 +270,7 @@ export function UsersPage() {
           title={statusTarget.is_active ? 'Deactivate user' : 'Activate user'}
           onClose={() => setStatusTarget(null)}
         >
-          <p className="mb-4 text-sm text-[#4A4A46]">
+          <p className="mb-4 text-sm text-text-muted">
             {statusTarget.is_active
               ? `Deactivate ${statusTarget.full_name}? They will not be able to access the application. The account is preserved.`
               : `Activate ${statusTarget.full_name}?`}
@@ -301,7 +301,7 @@ export function UsersPage() {
 
       {resetTarget ? (
         <Modal title="Reset password" onClose={() => setResetTarget(null)}>
-          <p className="mb-4 text-sm text-[#4A4A46]">
+          <p className="mb-4 text-sm text-text-muted">
             Send a password recovery email to <strong>{resetTarget.email ?? resetTarget.full_name}</strong>?
             A new password will not be displayed.
           </p>

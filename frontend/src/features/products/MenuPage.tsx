@@ -217,8 +217,8 @@ export function MenuPage() {
     <div className="mx-auto max-w-[840px]">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-serif text-[20px] font-bold text-[#1A1A18]">Menu Management</h1>
-          <p className="text-xs text-[#8A8A84]">
+          <h1 className="text-[20px] font-bold text-text">Menu Management</h1>
+          <p className="text-xs text-text-muted">
             {activeCount} active · {hiddenCount} hidden
           </p>
         </div>
@@ -248,8 +248,8 @@ export function MenuPage() {
       <section className="mb-5">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-serif text-base font-bold text-[#1A1A18]">Categories</h2>
-            <p className="text-[11px] text-[#8A8A84]">
+            <h2 className="text-base font-bold text-text">Categories</h2>
+            <p className="text-[11px] text-text-muted">
               Initial product categories plus any additional categories you add
             </p>
           </div>
@@ -266,8 +266,8 @@ export function MenuPage() {
             + Add Category
           </Button>
         </div>
-        <div className="overflow-hidden rounded-[10px] border border-[#E0DDD5] bg-white">
-          <div className="grid grid-cols-[1.4fr_0.7fr_0.5fr_1fr] gap-2 border-b border-[#E0DDD5] bg-[#FDFAF4] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+        <div className="overflow-hidden rounded-lg border border-border bg-white">
+          <div className="grid grid-cols-[1.4fr_0.7fr_0.5fr_1fr] gap-2 border-b border-border bg-background px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[.06em] text-text-muted">
             <div>Category Name</div>
             <div>Status</div>
             <div>Order</div>
@@ -278,7 +278,7 @@ export function MenuPage() {
               key={category.id}
               className="grid grid-cols-[1.4fr_0.7fr_0.5fr_1fr] items-center gap-2 px-3.5 py-2.5"
               style={{
-                borderBottom: idx < categories.length - 1 ? '1px solid #E0DDD5' : undefined,
+                borderBottom: idx < categories.length - 1 ? '1px solid #E5E7EB' : undefined,
                 opacity: category.is_active ? 1 : 0.55,
               }}
             >
@@ -288,10 +288,10 @@ export function MenuPage() {
               >
                 {category.name}
               </div>
-              <div className="text-[11px] font-semibold text-[#5C5C56]">
+              <div className="text-[11px] font-semibold text-text-muted">
                 {category.is_active ? 'Active' : 'Inactive'}
               </div>
-              <div className="text-[12px] text-[#1A1A18]">{category.display_order}</div>
+              <div className="text-[12px] text-text">{category.display_order}</div>
               <div className="flex justify-end gap-1.5">
                 <Button
                   size="sm"
@@ -313,10 +313,10 @@ export function MenuPage() {
                       payload: { is_active: !category.is_active },
                     })
                   }
-                  className="rounded-md border border-[#E0DDD5] px-2.5 py-1 text-[11px] font-semibold"
+                  className="rounded-md border border-border px-2.5 py-1 text-[11px] font-semibold"
                   style={{
-                    background: category.is_active ? '#E6F4EC' : '#FDFAF4',
-                    color: category.is_active ? '#1A7A4A' : '#8A8A84',
+                    background: category.is_active ? '#EEF1FF' : '#F6F7FB',
+                    color: category.is_active ? '#1E2A5A' : '#667085',
                   }}
                 >
                   {category.is_active ? 'Deactivate' : 'Activate'}
@@ -325,22 +325,22 @@ export function MenuPage() {
             </div>
           ))}
           {!categories.length ? (
-            <div className="px-4 py-6 text-center text-xs text-[#8A8A84]">No categories yet</div>
+            <div className="px-4 py-6 text-center text-xs text-text-muted">No categories yet</div>
           ) : null}
         </div>
       </section>
 
-      <div className="mb-4 rounded-[10px] border border-[#E0DDD5] bg-white p-3">
+      <div className="mb-4 rounded-lg border border-border bg-white p-3">
         <input
           placeholder="🔍 Search menu..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="mb-2 w-full rounded-lg border border-[#E0DDD5] px-3 py-2 text-[13px] outline-none focus:border-[#1A7A4A]"
+          className="mb-2 w-full rounded-lg border border-border px-3 py-2 text-[13px] outline-none focus:border-accent"
         />
         <div className="flex flex-wrap gap-1.5">
           {chips.map((chip) => {
             const selected = activeCategory === chip;
-            const color = chip === 'All' ? '#8A8A84' : categoryColor(chip);
+            const color = chip === 'All' ? '#667085' : categoryColor(chip);
             return (
               <button
                 key={chip}
@@ -352,8 +352,8 @@ export function MenuPage() {
                 className="rounded-full px-2.5 py-1 text-[11px] font-semibold"
                 style={{
                   background: selected ? color : 'transparent',
-                  color: selected ? '#fff' : '#5C5C56',
-                  border: selected ? 'none' : '1px solid #E0DDD5',
+                  color: selected ? '#fff' : '#667085',
+                  border: selected ? 'none' : '1px solid #E5E7EB',
                 }}
               >
                 {chip}
@@ -375,16 +375,16 @@ export function MenuPage() {
               {category.name} ({items.length})
               {!category.is_active ? ' · inactive' : ''}
             </div>
-            <div className="overflow-hidden rounded-[10px] border border-[#E0DDD5] bg-white">
+            <div className="overflow-hidden rounded-lg border border-border bg-white">
               {!items.length ? (
-                <div className="px-4 py-6 text-center text-xs text-[#8A8A84]">No items</div>
+                <div className="px-4 py-6 text-center text-xs text-text-muted">No items</div>
               ) : (
                 items.map((item, idx) => (
                   <div
                     key={item.id}
                     className="flex items-center gap-2.5 px-3.5 py-2.5"
                     style={{
-                      borderBottom: idx < items.length - 1 ? '1px solid #E0DDD5' : undefined,
+                      borderBottom: idx < items.length - 1 ? '1px solid #E5E7EB' : undefined,
                       opacity: item.is_active ? 1 : 0.5,
                     }}
                   >
@@ -392,15 +392,15 @@ export function MenuPage() {
                     <div className="min-w-0 flex-1">
                       <Link
                         to={`/products/${item.id}`}
-                        className="block truncate text-[13px] font-medium text-[#1A1A18] hover:text-[#1A7A4A]"
+                        className="block truncate text-[13px] font-medium text-text hover:text-accent"
                       >
                         {item.name}
                       </Link>
-                      <div className="truncate text-[10px] text-[#8A8A84]">
+                      <div className="truncate text-[10px] text-text-muted">
                         {item.description || '—'}
                       </div>
                     </div>
-                    <div className="min-w-[42px] text-right font-serif text-sm font-bold text-[#1A7A4A]">
+                    <div className="min-w-[42px] text-right text-sm font-bold text-accent">
                       {formatINR(item.price)}
                     </div>
                     <Button
@@ -418,10 +418,10 @@ export function MenuPage() {
                       onClick={() =>
                         toggleMutation.mutate({ id: item.id, is_active: !item.is_active })
                       }
-                      className="rounded-md border border-[#E0DDD5] px-2.5 py-1 text-[11px] font-semibold"
+                      className="rounded-md border border-border px-2.5 py-1 text-[11px] font-semibold"
                       style={{
-                        background: item.is_active ? '#E6F4EC' : '#FDFAF4',
-                        color: item.is_active ? '#1A7A4A' : '#8A8A84',
+                        background: item.is_active ? '#EEF1FF' : '#F6F7FB',
+                        color: item.is_active ? '#1E2A5A' : '#667085',
                       }}
                     >
                       {item.is_active ? 'Active' : 'Hidden'}
@@ -504,7 +504,7 @@ export function MenuPage() {
             value={categoryOrder}
             onChange={(e) => setCategoryOrder(e.target.value)}
           />
-          <label className="mb-3 flex items-center gap-2 text-sm text-[#1A1A18]">
+          <label className="mb-3 flex items-center gap-2 text-sm text-text">
             <input
               type="checkbox"
               checked={categoryActive}
@@ -540,7 +540,7 @@ export function MenuPage() {
             value={categoryOrder}
             onChange={(e) => setCategoryOrder(e.target.value)}
           />
-          <label className="mb-3 flex items-center gap-2 text-sm text-[#1A1A18]">
+          <label className="mb-3 flex items-center gap-2 text-sm text-text">
             <input
               type="checkbox"
               checked={categoryActive}

@@ -1,15 +1,15 @@
-/** Accent colors for known product categories; unknown names fall back to brand green. */
+/** Distinct category accents for catalogue chips; unknown names fall back to brand primary. */
 export const CATEGORY_COLORS: Record<string, string> = {
   'Zest Collection': '#D97706',
-  'Garden Collection': '#EC4899',
+  'Garden Collection': '#2563EB',
   'Harvest Collection': '#7C3AED',
-  'The Reserve': '#1A7A4A',
-  'Kulfi Heritage': '#E8621A',
+  'The Reserve': '#1E2A5A',
+  'Kulfi Heritage': '#635BFF',
 };
 
-export const DEFAULT_CATEGORY_COLOR = '#1A7A4A';
+export const DEFAULT_CATEGORY_COLOR = '#1E2A5A';
 
-const FALLBACK_PALETTE = ['#0F766E', '#B45309', '#BE185D', '#4338CA', '#15803D', '#C2410C'];
+const FALLBACK_PALETTE = ['#635BFF', '#2563EB', '#D97706', '#7C3AED', '#0F766E', '#BE185D'];
 
 export function categoryColor(name: string | null | undefined): string {
   if (!name) return DEFAULT_CATEGORY_COLOR;

@@ -1,10 +1,50 @@
 import { useEffect, useId, useState } from 'react';
-import { LogOut, Menu, X } from 'lucide-react';
+import {
+  BarChart3,
+  CalendarDays,
+  ClipboardCheck,
+  Image,
+  KeyRound,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Megaphone,
+  MonitorSmartphone,
+  Package,
+  Percent,
+  Receipt,
+  Store,
+  Tags,
+  User,
+  UserRound,
+  Users,
+  X,
+} from 'lucide-react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
-import { APP_NAME, APP_SHORT_NAME } from '../../config/branding';
+import { APP_NAME, APP_SHORT_NAME, APP_TAGLINE } from '../../config/branding';
 import { useAuth } from '../../features/auth/AuthProvider';
 import { navForRole } from '../../features/auth/nav';
+
+const NAV_ICONS: Record<string, typeof LayoutDashboard> = {
+  '/dashboard': LayoutDashboard,
+  '/franchises': Store,
+  '/products': Package,
+  '/users': Users,
+  '/settings/gst': Percent,
+  '/admin/promotions': Megaphone,
+  '/employees': UserRound,
+  '/owner/menu': Tags,
+  '/owner/offers': Percent,
+  '/bills': Receipt,
+  '/reports': BarChart3,
+  '/admin/gallery': Image,
+  '/audit': ClipboardCheck,
+  '/profile': User,
+  '/change-password': KeyRound,
+  '/pos': MonitorSmartphone,
+  '/daily-sales': CalendarDays,
+};
 
 export function AppShell() {
   const { profile, signOut } = useAuth();
@@ -35,30 +75,41 @@ export function AppShell() {
           : 'scrollbar-hidden space-y-1 p-3 md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain'
       }
     >
-      {items.map((item) => (
-        <NavLink
-          key={`${item.path}-${item.label}`}
-          to={item.path}
-          end={item.path === '/dashboard'}
-          onClick={() => setDrawerOpen(false)}
-          className={({ isActive }) =>
-            [
-              'flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm',
-              isActive
-                ? 'bg-white/15 text-white'
-                : 'text-white/70 hover:bg-white/10 hover:text-white',
-            ].join(' ')
-          }
-        >
-          {item.label}
-        </NavLink>
-      ))}
+      {items.map((item) => {
+        const Icon = NAV_ICONS[item.path];
+        return (
+          <NavLink
+            key={`${item.path}-${item.label}`}
+            to={item.path}
+            end={item.path === '/dashboard'}
+            onClick={() => setDrawerOpen(false)}
+            className={({ isActive }) =>
+              [
+                'relative flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm font-medium',
+                isActive
+                  ? 'bg-white/10 text-white'
+                  : 'text-white/70 hover:bg-white/10 hover:text-white',
+              ].join(' ')
+            }
+          >
+            {({ isActive }) => (
+              <>
+                {isActive ? (
+                  <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-accent" aria-hidden />
+                ) : null}
+                {Icon ? <Icon size={16} className={isActive ? 'text-accent' : 'text-white/55'} aria-hidden /> : null}
+                {item.label}
+              </>
+            )}
+          </NavLink>
+        );
+      })}
     </nav>
   );
 
   const userBlock = (
-    <div className="shrink-0 border-t border-white/10 p-4">
-      <div className="text-sm">{profile?.full_name}</div>
+    <div className="shrink-0 border-t border-white/10 bg-black/15 p-4">
+      <div className="text-sm font-medium">{profile?.full_name}</div>
       <div className="mb-1 text-xs text-white/45">{profile?.role}</div>
       {profile?.role === 'EMPLOYEE' && profile.login_id ? (
         <div className="mb-3 truncate text-xs text-white/35">{profile.login_id}</div>
@@ -70,7 +121,7 @@ export function AppShell() {
       <button
         type="button"
         onClick={() => void signOut()}
-        className="flex min-h-11 items-center gap-2 text-xs text-white/55 hover:text-white"
+        className="flex min-h-11 items-center gap-2 text-xs font-semibold text-white/55 hover:text-white"
       >
         <LogOut size={14} />
         Sign out
@@ -78,19 +129,29 @@ export function AppShell() {
     </div>
   );
 
+  const brand = (
+    <div className="flex items-center gap-2.5">
+      <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-md" width={32} height={32} />
+      <div>
+        <div className="text-base font-bold tracking-tight">{isPos ? APP_SHORT_NAME : APP_NAME}</div>
+        <div className="text-[10px] uppercase tracking-[.14em] text-white/45">{APP_TAGLINE}</div>
+      </div>
+    </div>
+  );
+
   return (
     <div
       className={
         isPos
-          ? 'flex h-dvh flex-col overflow-hidden bg-[#FDFAF4] lg:flex-row'
-          : 'min-h-dvh bg-[#FDFAF4] md:flex md:h-dvh md:overflow-hidden'
+          ? 'flex h-dvh flex-col overflow-hidden bg-background lg:flex-row'
+          : 'min-h-dvh bg-background md:flex md:h-dvh md:overflow-hidden'
       }
     >
       {isPos ? (
-        <header className="flex shrink-0 items-center gap-3 bg-[#0D4F2E] px-3 py-2 text-white lg:hidden">
+        <header className="flex shrink-0 items-center gap-3 bg-primary-dark px-3 py-2 text-white lg:hidden">
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md"
             aria-expanded={drawerOpen}
             aria-controls={drawerId}
             aria-label={drawerOpen ? 'Close navigation' : 'Open navigation'}
@@ -98,7 +159,7 @@ export function AppShell() {
           >
             {drawerOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-          <div className="font-serif text-xl font-bold">{APP_SHORT_NAME}</div>
+          {brand}
         </header>
       ) : null}
 
@@ -115,18 +176,13 @@ export function AppShell() {
         id={isPos ? drawerId : undefined}
         className={
           isPos
-            ? `fixed inset-y-0 left-0 z-40 flex h-dvh max-h-dvh w-60 flex-col bg-[#0D4F2E] text-white transition-transform lg:static lg:h-full lg:max-h-none lg:translate-x-0 ${
+            ? `fixed inset-y-0 left-0 z-40 flex h-dvh max-h-dvh w-60 flex-col bg-primary-dark text-white transition-transform lg:static lg:h-full lg:max-h-none lg:translate-x-0 ${
                 drawerOpen ? 'translate-x-0' : '-translate-x-full'
               }`
-            : `flex w-full flex-col bg-[#0D4F2E] text-white md:h-full md:w-60 md:shrink-0`
+            : `flex w-full flex-col bg-primary-dark text-white md:h-full md:w-60 md:shrink-0`
         }
       >
-        <div className="shrink-0 border-b border-white/10 px-5 py-5">
-          <div className="font-serif text-2xl font-bold">{APP_NAME}</div>
-          <div className="mt-1 text-[10px] uppercase tracking-[.18em] text-white/45">
-            Enterprise
-          </div>
-        </div>
+        <div className="shrink-0 border-b border-white/10 px-4 py-5">{brand}</div>
         {navLinks}
         {userBlock}
       </aside>
@@ -135,7 +191,7 @@ export function AppShell() {
         className={
           isPos
             ? 'flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden'
-            : 'min-w-0 flex-1 p-5 md:min-h-0 md:overflow-y-auto md:p-8'
+            : 'min-w-0 flex-1 p-5 md:min-h-0 md:overflow-y-auto md:p-6'
         }
       >
         <Outlet />

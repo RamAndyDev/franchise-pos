@@ -65,15 +65,15 @@ export function ContactPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
       <PublicPageMeta title={`Contact | ${APP_NAME}`} />
-      <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">Say hello</p>
-      <h1 className="mt-2 font-serif text-4xl font-bold text-[#0D4F2E]">Contact {APP_NAME}</h1>
-      <p className="mt-3 max-w-2xl text-[#4A4A46]">
+      <p className="text-xs font-semibold uppercase tracking-[.18em] text-accent">Talk to us</p>
+      <h1 className="mt-2 text-4xl font-bold tracking-tight text-primary">Contact {APP_NAME}</h1>
+      <p className="mt-3 max-w-2xl text-text-muted">
         Have a question about {APP_NAME} or want to learn how it can support your franchise
         operations? Send us an enquiry.
       </p>
 
-      <section className="mt-8 rounded-3xl bg-[#0D4F2E] p-6 text-white shadow-[0_8px_30px_rgba(13,79,46,0.12)] sm:p-8">
-        <h2 className="font-serif text-2xl font-bold">Contact {APP_NAME}</h2>
+      <section className="mt-8 rounded-lg bg-primary-dark p-6 text-white shadow-[var(--shadow-elevated)] sm:p-8">
+        <h2 className="text-2xl font-semibold">Contact {APP_NAME}</h2>
         <p className="mt-2 text-sm text-white/70">Reach the team directly when a number or email is configured.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <DirectAction
@@ -96,7 +96,7 @@ export function ContactPage() {
 
       <form
         onSubmit={onSubmit}
-        className="relative mx-auto mt-8 max-w-[560px] rounded-3xl bg-white p-6 shadow-[0_8px_30px_rgba(13,79,46,0.06)] sm:p-8"
+        className="ui-card relative mx-auto mt-8 max-w-[560px] p-6 sm:p-8"
       >
         {done ? (
           <div className="mb-4">
@@ -142,9 +142,7 @@ export function ContactPage() {
           onChange={(e) => setEmail(e.target.value)}
         />
         <label className="mb-3 block">
-          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
-            Message / Enquiry
-          </span>
+          <span className="ui-label">Message / Enquiry</span>
           <textarea
             name="message"
             required
@@ -152,7 +150,7 @@ export function ContactPage() {
             rows={6}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full rounded-lg border border-[#E0DDD5] bg-white px-3 py-2.5 text-base outline-none focus:border-[#1A7A4A] sm:text-sm"
+            className="ui-input text-base sm:text-sm"
           />
         </label>
         <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
@@ -189,14 +187,14 @@ function DirectAction({
         href={href}
         target={href.startsWith('http') ? '_blank' : undefined}
         rel={href.startsWith('http') ? 'noreferrer' : undefined}
-        className="flex min-h-14 items-center justify-center rounded-2xl bg-white px-4 text-sm font-semibold text-[#0D4F2E] transition hover:bg-[#E6F4EC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="flex min-h-14 items-center justify-center rounded-md bg-white px-4 text-sm font-semibold text-primary transition hover:bg-primary-light"
       >
         {label}
       </a>
     );
   }
   return (
-    <div className="flex min-h-14 flex-col items-center justify-center rounded-2xl border border-white/20 bg-white/5 px-4 text-center">
+    <div className="flex min-h-14 flex-col items-center justify-center rounded-md border border-white/20 bg-white/5 px-4 text-center">
       <span className="text-sm font-semibold text-white/70">{label}</span>
       <span className="mt-1 text-[11px] text-white/45">Configurable — not set</span>
     </div>

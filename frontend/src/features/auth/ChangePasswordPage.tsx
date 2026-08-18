@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 
-import { Button, ErrorBanner, Field, SuccessBanner } from '../../components/ui';
+import { Button, ErrorBanner, Field, PageHeader, SuccessBanner } from '../../components/ui';
 import { changeOwnPassword } from '../../lib/usersApi';
 import { apiErrorMessage } from '../franchises/status';
 
@@ -40,10 +40,9 @@ export function ChangePasswordPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">Change Password</h1>
-      <p className="mt-1 text-sm text-[#8A8A84]">Update the password for your signed-in account.</p>
+      <PageHeader title="Change Password" subtitle="Update the password for your signed-in account." />
 
-      <form onSubmit={onSubmit} className="mt-5 rounded-xl border border-[#E0DDD5] bg-white p-6">
+      <form onSubmit={onSubmit} className="ui-card p-6">
         {error ? (
           <div className="mb-3">
             <ErrorBanner message={error} />

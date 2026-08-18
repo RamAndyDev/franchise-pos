@@ -104,8 +104,8 @@ export function PromotionsPage() {
     <div className="mx-auto max-w-5xl">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">Promotions</h1>
-          <p className="text-xs text-[#8A8A84]">
+          <h1 className="text-2xl font-bold text-text">Promotions</h1>
+          <p className="text-xs text-text-muted">
             Internal admin promotions. Franchise owners set their own offer percentages.
           </p>
         </div>
@@ -140,9 +140,9 @@ export function PromotionsPage() {
       ) : null}
 
       {items.length ? (
-        <div className="overflow-x-auto rounded-xl border border-[#E0DDD5] bg-white">
+        <div className="ui-table-wrap">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="border-b border-[#E0DDD5] bg-[#FDFAF4] text-[11px] uppercase tracking-[.06em] text-[#8A8A84]">
+            <thead className="border-b border-border bg-background text-[11px] uppercase tracking-[.06em] text-text-muted">
               <tr>
                 <th className="px-4 py-3 font-semibold">Promotion</th>
                 <th className="px-4 py-3 font-semibold">Promo code</th>
@@ -154,10 +154,10 @@ export function PromotionsPage() {
             </thead>
             <tbody>
               {items.map((item) => (
-                <tr key={item.id} className="border-b border-[#E0DDD5] last:border-0">
+                <tr key={item.id} className="border-b border-border last:border-0">
                   <td className="px-4 py-3">
                     <div className="font-medium">{item.name}</div>
-                    {item.description ? <div className="text-xs text-[#8A8A84]">{item.description}</div> : null}
+                    {item.description ? <div className="text-xs text-text-muted">{item.description}</div> : null}
                   </td>
                   <td className="px-4 py-3 font-mono text-xs">{item.promo_code}</td>
                   <td className="px-4 py-3 text-xs">
@@ -255,10 +255,10 @@ export function PromotionsPage() {
             onChange={(e) => setForm({ ...form, valid_to: e.target.value })}
           />
           <fieldset className="mb-3">
-            <legend className="mb-1 text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+            <legend className="mb-1 text-[11px] font-semibold uppercase tracking-[.06em] text-text-muted">
               Applicable franchises
             </legend>
-            <div className="max-h-40 space-y-2 overflow-auto rounded-lg border border-[#E0DDD5] p-3">
+            <div className="max-h-40 space-y-2 overflow-auto rounded-lg border border-border p-3">
               {(franchisesQuery.data?.items ?? []).map((franchise) => (
                 <label key={franchise.id} className="flex items-center gap-2 text-sm">
                   <input

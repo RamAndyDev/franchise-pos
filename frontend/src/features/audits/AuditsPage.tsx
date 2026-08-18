@@ -62,8 +62,8 @@ export function AuditsPage() {
     <div className="mx-auto max-w-6xl">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">Franchise Operational Audit</h1>
-          <p className="mt-1 text-sm text-[#8A8A84]">
+          <h1 className="ui-page-title">Franchise Operational Audit</h1>
+          <p className="mt-1 text-sm text-text-muted">
             Completed operational inspections. Historical results are never recalculated.
           </p>
         </div>
@@ -72,7 +72,7 @@ export function AuditsPage() {
         </Link>
       </div>
 
-      <div className="mb-4 grid gap-3 rounded-xl border border-[#E0DDD5] bg-white p-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="ui-card mb-4 grid gap-3 p-4 md:grid-cols-2 lg:grid-cols-4">
         {isAdmin ? (
           <SelectField
             label="Franchise"
@@ -122,31 +122,31 @@ export function AuditsPage() {
 
       {items.length > 0 ? (
         <>
-          <div className="overflow-x-auto rounded-xl border border-[#E0DDD5] bg-white">
-            <table className="min-w-full text-left text-sm">
-              <thead className="border-b border-[#E0DDD5] bg-[#FDFAF4] text-[11px] uppercase tracking-[.06em] text-[#8A8A84]">
+          <div className="ui-table-wrap">
+            <table className="ui-table">
+              <thead>
                 <tr>
-                  {isAdmin ? <th className="px-4 py-3 font-semibold">Franchise</th> : null}
-                  <th className="px-4 py-3 font-semibold">Audit Date</th>
-                  <th className="px-4 py-3 font-semibold">Auditor</th>
-                  <th className="px-4 py-3 font-semibold">Overall Result</th>
-                  <th className="px-4 py-3 font-semibold">Created</th>
-                  <th className="px-4 py-3 font-semibold">Action</th>
+                  {isAdmin ? <th>Franchise</th> : null}
+                  <th>Audit Date</th>
+                  <th>Auditor</th>
+                  <th>Overall Result</th>
+                  <th>Created</th>
+                  <th>Action</th>
                 </tr>
               </thead>
               <tbody>
                 {items.map((item) => (
-                  <tr key={item.id} className="border-b border-[#E0DDD5] last:border-b-0">
-                    {isAdmin ? <td className="px-4 py-3">{item.franchise_name}</td> : null}
-                    <td className="px-4 py-3">{formatAuditDate(item.audit_date)}</td>
-                    <td className="px-4 py-3">{item.auditor_name}</td>
-                    <td className="px-4 py-3">
+                  <tr key={item.id}>
+                    {isAdmin ? <td>{item.franchise_name}</td> : null}
+                    <td>{formatAuditDate(item.audit_date)}</td>
+                    <td>{item.auditor_name}</td>
+                    <td>
                       <Badge tone={auditStatusTone(item.overall_status)}>
                         {auditStatusLabel(item.overall_status)}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3">{formatAuditCreated(item.created_at)}</td>
-                    <td className="px-4 py-3">
+                    <td>{formatAuditCreated(item.created_at)}</td>
+                    <td>
                       <Link to={`/audit/${item.id}`}>
                         <Button size="sm" variant="outline">
                           View
@@ -159,7 +159,7 @@ export function AuditsPage() {
             </table>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[#8A8A84]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-text-muted">
             <div>
               Page {page} of {pageCount} · {total} audit{total === 1 ? '' : 's'}
             </div>

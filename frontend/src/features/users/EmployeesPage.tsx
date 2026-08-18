@@ -114,23 +114,23 @@ export function EmployeesPage() {
     <div className="mx-auto max-w-5xl">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">Employees</h1>
-          <p className="text-xs text-[#8A8A84]">{franchiseLabel}</p>
+          <h1 className="text-2xl font-bold text-text">Employees</h1>
+          <p className="text-xs text-text-muted">{franchiseLabel}</p>
         </div>
         <Button onClick={() => setShowAdd(true)} disabled={atLimit} title={atLimit ? 'Active employee limit reached' : undefined}>
           + Add Employee
         </Button>
       </div>
 
-      <div className="mb-4 rounded-xl border border-[#E0DDD5] bg-white p-4">
-        <div className="text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+      <div className="mb-4 rounded-xl border border-border bg-white p-4">
+        <div className="text-[11px] font-semibold uppercase tracking-[.06em] text-text-muted">
           Active employees
         </div>
-        <div className="mt-1 font-serif text-3xl font-bold text-[#1A7A4A]">
+        <div className="mt-1 text-3xl font-bold text-accent">
           {activeCount} / {limit}
         </div>
         {atLimit ? (
-          <p className="mt-1 text-xs text-[#8A8A84]">
+          <p className="mt-1 text-xs text-text-muted">
             Maximum of {limit} active employees reached. Deactivate an employee to add another.
           </p>
         ) : null}
@@ -157,9 +157,9 @@ export function EmployeesPage() {
       ) : null}
 
       {!listQuery.isLoading && items.length > 0 ? (
-        <div className="overflow-x-auto rounded-xl border border-[#E0DDD5] bg-white">
-          <table className="min-w-full text-left text-sm">
-            <thead className="border-b border-[#E0DDD5] bg-[#FDFAF4] text-[11px] uppercase tracking-[.06em] text-[#8A8A84]">
+        <div className="ui-table-wrap">
+          <table className="ui-table">
+            <thead className="border-b border-border bg-background text-[11px] uppercase tracking-[.06em] text-text-muted">
               <tr>
                 <th className="px-4 py-3 font-semibold">User ID</th>
                 <th className="px-4 py-3 font-semibold">Name</th>
@@ -169,7 +169,7 @@ export function EmployeesPage() {
             </thead>
             <tbody>
               {items.map((item) => (
-                <tr key={item.id} className="border-b border-[#E0DDD5] last:border-b-0">
+                <tr key={item.id} className="border-b border-border last:border-b-0 hover:bg-primary-light">
                   <td className="px-4 py-3 font-mono text-xs font-semibold">
                     {employeeUserIdLabel(item.login_id)}
                   </td>
@@ -205,7 +205,7 @@ export function EmployeesPage() {
       {showAdd ? (
         <Modal title="Add Employee" onClose={() => setShowAdd(false)}>
           {atLimit ? (
-            <p className="text-sm text-[#4A4A46]">
+            <p className="text-sm text-text-muted">
               Maximum of {limit} active employees reached. Deactivate an employee before adding
               another.
             </p>
@@ -248,7 +248,7 @@ export function EmployeesPage() {
           title={statusTarget.is_active ? 'Deactivate employee' : 'Activate employee'}
           onClose={() => setStatusTarget(null)}
         >
-          <p className="mb-4 text-sm text-[#4A4A46]">
+          <p className="mb-4 text-sm text-text-muted">
             {statusTarget.is_active
               ? `Deactivate ${statusTarget.full_name}? They will lose application access. The profile is kept.`
               : `Activate ${statusTarget.full_name}?`}
@@ -286,7 +286,7 @@ export function EmployeesPage() {
             setResetConfirm('');
           }}
         >
-          <p className="mb-4 text-sm text-[#4A4A46]">
+          <p className="mb-4 text-sm text-text-muted">
             Set a new password for{' '}
             <strong>
               {resetTarget.login_id?.trim() ? resetTarget.login_id : resetTarget.full_name}
@@ -294,20 +294,20 @@ export function EmployeesPage() {
             .
             Share it with the employee offline. It is not emailed.
           </p>
-          <label className="mb-3 block text-xs font-semibold uppercase tracking-wide text-[#8A8A84]">
+          <label className="mb-3 block text-xs font-semibold uppercase tracking-wide text-text-muted">
             New password
             <input
               type="password"
-              className="mt-2 w-full rounded-lg border border-[#E0DDD5] px-3 py-2.5 text-sm"
+              className="mt-2 w-full rounded-lg border border-border px-3 py-2.5 text-sm"
               value={resetPassword}
               onChange={(event) => setResetPassword(event.target.value)}
             />
           </label>
-          <label className="mb-4 block text-xs font-semibold uppercase tracking-wide text-[#8A8A84]">
+          <label className="mb-4 block text-xs font-semibold uppercase tracking-wide text-text-muted">
             Confirm password
             <input
               type="password"
-              className="mt-2 w-full rounded-lg border border-[#E0DDD5] px-3 py-2.5 text-sm"
+              className="mt-2 w-full rounded-lg border border-border px-3 py-2.5 text-sm"
               value={resetConfirm}
               onChange={(event) => setResetConfirm(event.target.value)}
             />

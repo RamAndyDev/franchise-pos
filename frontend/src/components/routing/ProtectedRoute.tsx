@@ -13,7 +13,7 @@ export function ProtectedRoute({ roles }: ProtectedRouteProps) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FDFAF4] text-sm text-[#8A8A84]">
+      <div className="flex min-h-screen items-center justify-center bg-background text-sm text-text-muted">
         Restoring session…
       </div>
     );

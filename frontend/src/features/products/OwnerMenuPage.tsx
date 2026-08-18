@@ -111,8 +111,8 @@ export function OwnerMenuPage() {
   return (
     <div className="mx-auto max-w-[840px]">
       <div className="mb-4">
-        <h1 className="font-serif text-[20px] font-bold text-[#1A1A18]">Menu / Pricing</h1>
-        <p className="text-xs text-[#8A8A84]">
+        <h1 className="text-[20px] font-bold text-text">Menu / Pricing</h1>
+        <p className="text-xs text-text-muted">
           {franchiseLabel} · {availableCount} available · {items.length - availableCount} unavailable
         </p>
       </div>
@@ -128,17 +128,17 @@ export function OwnerMenuPage() {
         </div>
       ) : null}
 
-      <div className="mb-4 rounded-[10px] border border-[#E0DDD5] bg-white p-3">
+      <div className="mb-4 rounded-lg border border-border bg-white p-3">
         <input
           placeholder="🔍 Search menu..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="mb-2 w-full rounded-lg border border-[#E0DDD5] px-3 py-2 text-[13px] outline-none focus:border-[#1A7A4A]"
+          className="mb-2 w-full rounded-lg border border-border px-3 py-2 text-[13px] outline-none focus:border-accent"
         />
         <div className="flex flex-wrap gap-1.5">
           {chips.map((chip) => {
             const selected = activeCategory === chip;
-            const color = chip === 'All' ? '#8A8A84' : categoryColor(chip);
+            const color = chip === 'All' ? '#667085' : categoryColor(chip);
             return (
               <button
                 key={chip}
@@ -147,8 +147,8 @@ export function OwnerMenuPage() {
                 className="rounded-full px-2.5 py-1 text-[11px] font-semibold"
                 style={{
                   background: selected ? color : 'transparent',
-                  color: selected ? '#fff' : '#5C5C56',
-                  border: selected ? 'none' : '1px solid #E0DDD5',
+                  color: selected ? '#fff' : '#667085',
+                  border: selected ? 'none' : '1px solid #E5E7EB',
                 }}
               >
                 {chip}
@@ -183,10 +183,10 @@ export function OwnerMenuPage() {
               return (
                 <article
                   key={item.id}
-                  className="overflow-hidden rounded-[10px] border border-[#E0DDD5] bg-white"
+                  className="overflow-hidden rounded-lg border border-border bg-white"
                   style={{ opacity: canEditPrice ? 1 : 0.72 }}
                 >
-                  <div className="flex h-36 items-center justify-center bg-[#F3F1EB]">
+                  <div className="flex h-36 items-center justify-center bg-background">
                     {item.image_url ? (
                       <img
                         src={item.image_url}
@@ -202,7 +202,7 @@ export function OwnerMenuPage() {
                     )}
                   </div>
                   <div className="p-3.5">
-                    <h2 className="font-serif text-base font-bold text-[#1A1A18]">
+                    <h2 className="text-base font-bold text-text">
                       {item.product_name ?? 'Untitled product'}
                     </h2>
                     <div
@@ -211,10 +211,10 @@ export function OwnerMenuPage() {
                     >
                       {item.category_name ?? 'Uncategorized'}
                     </div>
-                    <div className="mt-1.5 text-[11px] text-[#8A8A84]">
+                    <div className="mt-1.5 text-[11px] text-text-muted">
                       Master {formatINR(item.master_price)}
                     </div>
-                    <div className="mt-0.5 font-serif text-xl font-bold text-[#1A7A4A]">
+                    <div className="mt-0.5 text-xl font-bold text-accent">
                       {formatINR(item.selling_price)}
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -252,14 +252,14 @@ export function OwnerMenuPage() {
       {editRow ? (
         <Modal title="Edit Price" onClose={() => setEditRow(null)}>
           <div className="mb-3">
-            <div className="font-serif text-base font-bold text-[#1A1A18]">
+            <div className="text-base font-bold text-text">
               {editRow.product_name}
             </div>
-            <div className="text-xs text-[#8A8A84]">
+            <div className="text-xs text-text-muted">
               Current franchise price {formatINR(editRow.selling_price)} · Master{' '}
               {formatINR(editRow.master_price)}
             </div>
-            <p className="mt-1 text-[11px] text-[#8A8A84]">
+            <p className="mt-1 text-[11px] text-text-muted">
               Selling price must be greater than 0 and strictly less than the master price.
             </p>
           </div>

@@ -154,7 +154,7 @@ export function ProductDetailPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <div className="mb-4">
-        <Link to="/products" className="text-sm text-[#1A7A4A] hover:underline">
+        <Link to="/products" className="text-sm text-accent hover:underline">
           ← Menu Management
         </Link>
       </div>
@@ -170,27 +170,27 @@ export function ProductDetailPage() {
         </div>
       ) : null}
 
-      <div className="mb-4 overflow-hidden rounded-[10px] border border-[#E0DDD5] bg-white">
+      <div className="mb-4 overflow-hidden rounded-lg border border-border bg-white">
         <div className="h-1" style={{ background: catColor }} />
         <div className="flex flex-wrap items-start gap-4 p-5">
           <ProductImage product={product} size="lg" />
           <div className="min-w-0 flex-1">
             <div className="mb-1 flex flex-wrap items-center gap-2">
-              <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">{product.name}</h1>
+              <h1 className="text-2xl font-bold text-text">{product.name}</h1>
               <Badge tone={product.is_active ? 'green' : 'muted'}>
                 {product.is_active ? 'Active' : 'Hidden'}
               </Badge>
             </div>
-            <p className="text-sm text-[#8A8A84]">{product.description || 'No description'}</p>
+            <p className="text-sm text-text-muted">{product.description || 'No description'}</p>
             <p className="mt-2 text-xs font-semibold uppercase tracking-[.06em]" style={{ color: catColor }}>
               {product.category?.name ?? 'Uncategorized'}
             </p>
           </div>
           <div className="text-right">
-            <div className="text-[10px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+            <div className="text-[10px] font-semibold uppercase tracking-[.06em] text-text-muted">
               Master price
             </div>
-            <div className="font-serif text-2xl font-bold text-[#1A7A4A]">
+            <div className="text-2xl font-bold text-accent">
               {formatINR(product.price)}
             </div>
             <Button
@@ -207,8 +207,8 @@ export function ProductDetailPage() {
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-serif text-lg font-bold text-[#1A1A18]">Franchise pricing</h2>
-          <p className="text-xs text-[#8A8A84]">
+          <h2 className="text-lg font-bold text-text">Franchise pricing</h2>
+          <p className="text-xs text-text-muted">
             Selling price is what POS will use. Assignment Active/Hidden controls franchise availability.
           </p>
         </div>
@@ -232,30 +232,30 @@ export function ProductDetailPage() {
           hint="Assign this item and set a franchise selling price."
         />
       ) : (
-        <div className="overflow-hidden rounded-[10px] border border-[#E0DDD5] bg-white">
+        <div className="overflow-hidden rounded-lg border border-border bg-white">
           {assignments.map((row, idx) => (
             <div
               key={row.id}
               className="flex flex-wrap items-center gap-3 px-4 py-3"
               style={{
-                borderBottom: idx < assignments.length - 1 ? '1px solid #E0DDD5' : undefined,
+                borderBottom: idx < assignments.length - 1 ? '1px solid #E5E7EB' : undefined,
                 opacity: row.is_active ? 1 : 0.55,
               }}
             >
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-medium text-[#1A1A18]">
+                <div className="text-sm font-medium text-text">
                   {row.franchise_name ?? row.franchise_id}
                 </div>
-                <div className="text-[11px] text-[#8A8A84]">
+                <div className="text-[11px] text-text-muted">
                   Master {formatINR(row.master_price)} ·{' '}
                   {row.available_for_pos ? 'Available for POS' : 'Not available for POS'}
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-[10px] uppercase tracking-[.05em] text-[#8A8A84]">
+                <div className="text-[10px] uppercase tracking-[.05em] text-text-muted">
                   Selling price
                 </div>
-                <div className="font-serif text-base font-bold text-[#1A7A4A]">
+                <div className="text-base font-bold text-accent">
                   {formatINR(row.selling_price)}
                 </div>
               </div>
@@ -277,10 +277,10 @@ export function ProductDetailPage() {
                     is_active: !row.is_active,
                   })
                 }
-                className="rounded-md border border-[#E0DDD5] px-2.5 py-1 text-[11px] font-semibold"
+                className="rounded-md border border-border px-2.5 py-1 text-[11px] font-semibold"
                 style={{
-                  background: row.is_active ? '#E6F4EC' : '#FDFAF4',
-                  color: row.is_active ? '#1A7A4A' : '#8A8A84',
+                  background: row.is_active ? '#EEF1FF' : '#F6F7FB',
+                  color: row.is_active ? '#1E2A5A' : '#667085',
                 }}
               >
                 {row.is_active ? 'Assignment Active' : 'Assignment Hidden'}
@@ -313,7 +313,7 @@ export function ProductDetailPage() {
             error={sellingPrice ? sellingPriceError(sellingPrice, product.price) ?? undefined : undefined}
             onChange={(e) => setSellingPrice(e.target.value)}
           />
-          <label className="mb-3 flex items-center gap-2 text-sm text-[#4A4A46]">
+          <label className="mb-3 flex items-center gap-2 text-sm text-text-muted">
             <input
               type="checkbox"
               checked={assignActive}
@@ -321,7 +321,7 @@ export function ProductDetailPage() {
             />
             Assignment Active (uncheck to hide from this franchise POS)
           </label>
-          <p className="mb-3 text-[11px] text-[#8A8A84]">
+          <p className="mb-3 text-[11px] text-text-muted">
             Master price for this item: {formatINR(product.price)}. Selling price must be greater
             than 0 and strictly less than the master price.
           </p>
@@ -345,7 +345,7 @@ export function ProductDetailPage() {
 
       {editAssignment ? (
         <Modal title="Edit franchise selling price" onClose={() => setEditAssignment(null)}>
-          <p className="mb-3 text-sm text-[#5C5C56]">
+          <p className="mb-3 text-sm text-text-muted">
             {editAssignment.franchise_name} · Master {formatINR(product.price)}
           </p>
           <Field
@@ -357,7 +357,7 @@ export function ProductDetailPage() {
             error={sellingPriceError(editPrice, product.price) ?? undefined}
             onChange={(e) => setEditPrice(e.target.value)}
           />
-          <p className="mb-3 text-[11px] text-[#8A8A84]">
+          <p className="mb-3 text-[11px] text-text-muted">
             Must be greater than 0 and strictly less than the master price.
           </p>
           <div className="flex justify-end gap-2">

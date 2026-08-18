@@ -13,38 +13,38 @@ export function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">My Profile</h1>
-      <p className="mt-1 text-sm text-[#8A8A84]">Your application profile from {APP_NAME}.</p>
+      <h1 className="ui-page-title">My Profile</h1>
+      <p className="mt-1 text-sm text-text-muted">Your application profile from {APP_NAME}.</p>
 
-      <div className="mt-5 rounded-xl border border-[#E0DDD5] bg-white p-6">
+      <div className="ui-card mt-5 p-6">
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Name</dt>
+            <dt className="text-xs uppercase tracking-wide text-text-muted">Name</dt>
             <dd className="mt-1 font-medium">{profile.full_name}</dd>
           </div>
           {profile.role === 'EMPLOYEE' ? (
             <div>
-              <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">User ID</dt>
+              <dt className="text-xs uppercase tracking-wide text-text-muted">User ID</dt>
               <dd className="mt-1 font-medium">{profile.login_id ?? '—'}</dd>
             </div>
           ) : (
             <div>
-              <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Email</dt>
+              <dt className="text-xs uppercase tracking-wide text-text-muted">Email</dt>
               <dd className="mt-1 font-medium">{profile.email ?? '—'}</dd>
             </div>
           )}
           <div>
-            <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Phone</dt>
+            <dt className="text-xs uppercase tracking-wide text-text-muted">Phone</dt>
             <dd className="mt-1 font-medium">{profile.phone ?? '—'}</dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Role</dt>
+            <dt className="text-xs uppercase tracking-wide text-text-muted">Role</dt>
             <dd className="mt-1">
               <Badge tone={roleTone(profile.role)}>{roleLabel(profile.role)}</Badge>
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Franchise</dt>
+            <dt className="text-xs uppercase tracking-wide text-text-muted">Franchise</dt>
             <dd className="mt-1 font-medium">
               {profile.role === 'SYSTEM_ADMIN'
                 ? 'None'
@@ -52,7 +52,7 @@ export function ProfilePage() {
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Status</dt>
+            <dt className="text-xs uppercase tracking-wide text-text-muted">Status</dt>
             <dd className="mt-1">
               <Badge tone={profile.is_active ? 'green' : 'muted'}>
                 {profile.is_active ? 'Active' : 'Inactive'}
@@ -60,7 +60,7 @@ export function ProfilePage() {
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-[#8A8A84]">Created</dt>
+            <dt className="text-xs uppercase tracking-wide text-text-muted">Created</dt>
             <dd className="mt-1 font-medium">{formatDate(profile.created_at)}</dd>
           </div>
         </dl>

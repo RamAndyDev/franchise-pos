@@ -62,7 +62,7 @@ export function InactivityGuard() {
   return (
     <div
       role="status"
-      className="fixed inset-x-0 top-0 z-[60] bg-[#D97706] px-4 py-3 text-center text-sm font-semibold text-white shadow"
+      className="fixed inset-x-0 top-0 z-[60] bg-warning px-4 py-3 text-center text-sm font-semibold text-white shadow"
     >
       {INACTIVITY_WARNING_MESSAGE}
       <span className="ml-2 font-normal text-white/80">

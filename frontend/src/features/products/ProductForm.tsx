@@ -155,7 +155,7 @@ export function ProductForm({
         onChange={(e) => update('price', e.target.value)}
         required
       />
-      <p className="mb-3 -mt-2 text-[11px] text-[#8A8A84]">
+      <p className="mb-3 -mt-2 text-[11px] text-text-muted">
         Catalog / base price. Franchise selling price is set per outlet.
       </p>
 
@@ -176,13 +176,13 @@ export function ProductForm({
       </SelectField>
 
       <div className="mb-3">
-        <div className="mb-1 text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+        <div className="mb-1 text-[11px] font-semibold uppercase tracking-[.06em] text-text-muted">
           Product Image
         </div>
-        <div className="flex items-start gap-3 rounded-lg border border-[#E0DDD5] bg-[#FDFAF4] p-3">
+        <div className="flex items-start gap-3 rounded-lg border border-border bg-background p-3">
           <ProductImage src={previewSrc} alt={values.name || 'Product'} size="lg" />
           <div className="min-w-0 flex-1">
-            <p className="mb-2 text-[11px] text-[#8A8A84]">JPG, PNG, or WEBP · max 5 MB</p>
+            <p className="mb-2 text-[11px] text-text-muted">JPG, PNG, or WEBP · max 5 MB</p>
             <input
               ref={inputRef}
               type="file"
@@ -212,7 +212,7 @@ export function ProductForm({
               ) : null}
             </div>
             {pendingFile ? (
-              <p className="mt-2 truncate text-[11px] text-[#5C5C56]">{pendingFile.name}</p>
+              <p className="mt-2 truncate text-[11px] text-text-muted">{pendingFile.name}</p>
             ) : null}
           </div>
         </div>

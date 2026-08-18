@@ -60,8 +60,8 @@ export function GstSettingsPage() {
   return (
     <div className="mx-auto max-w-xl">
       <div className="mb-5">
-        <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">GST Configuration</h1>
-        <p className="text-xs text-[#8A8A84]">
+        <h1 className="text-2xl font-bold text-text">GST Configuration</h1>
+        <p className="text-xs text-text-muted">
           Configure the total GST rate. CGST and SGST are always 50% each.
         </p>
       </div>
@@ -69,7 +69,7 @@ export function GstSettingsPage() {
       {feedback ? <div className="mb-4"><SuccessBanner message={feedback} /></div> : null}
       {error ? <div className="mb-4"><ErrorBanner message={error} /></div> : null}
 
-      <div className="rounded-xl border border-[#E0DDD5] bg-white p-5">
+      <div className="ui-card p-5">
         <Field
           label="Current GST Rate (%)"
           type="number"
@@ -83,18 +83,18 @@ export function GstSettingsPage() {
           }}
         />
 
-        <div className="mb-4 grid grid-cols-2 gap-3 rounded-lg bg-[#FDFAF4] px-3 py-3 text-sm">
+        <div className="mb-4 grid grid-cols-2 gap-3 rounded-lg bg-background px-3 py-3 text-sm">
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+            <div className="text-[10px] font-semibold uppercase tracking-[.06em] text-text-muted">
               Derived CGST
             </div>
-            <div className="mt-1 font-semibold text-[#1A1A18]">{derived.cgst}%</div>
+            <div className="mt-1 font-semibold text-text">{derived.cgst}%</div>
           </div>
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+            <div className="text-[10px] font-semibold uppercase tracking-[.06em] text-text-muted">
               Derived SGST
             </div>
-            <div className="mt-1 font-semibold text-[#1A1A18]">{derived.sgst}%</div>
+            <div className="mt-1 font-semibold text-text">{derived.sgst}%</div>
           </div>
         </div>
 

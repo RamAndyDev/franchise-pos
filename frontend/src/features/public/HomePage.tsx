@@ -21,27 +21,26 @@ export function PublicHomePage() {
       <PublicPageMeta title={`${APP_NAME} — ${APP_TAGLINE}`} />
 
       <section className="overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-20">
-          <div className="rs-fade-up">
-            <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#1A7A4A]">
-              {APP_TAGLINE}
-            </p>
-            <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-[#0D4F2E] sm:text-5xl lg:text-6xl">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
+          <div className="fp-fade-up">
+            <p className="text-xs font-semibold uppercase tracking-[.22em] text-accent">{APP_TAGLINE}</p>
+            <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-primary sm:text-5xl lg:text-6xl">
               Run Your Franchise
               <br />
               Smarter
             </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-[#4A4A46] sm:text-lg">
-              Manage products, menus, billing, sales, and day-to-day operations across your franchise
-              outlets from one place.
+            <p className="mt-5 max-w-md text-base leading-relaxed text-text-muted sm:text-lg">
+              Point of sale, catalogues, GST billing, and franchise operations for multi-outlet
+              businesses — in one platform.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 text-[13px] font-semibold text-[#0D4F2E]">
-              <span className="rounded-full bg-[#E6F4EC] px-3 py-1">Multi-outlet</span>
-              <span className="rounded-full bg-[#FFF4ED] px-3 py-1 text-[#E8621A]">GST-ready</span>
+            <div className="mt-4 flex flex-wrap gap-2 text-[13px] font-semibold">
+              <span className="rounded-md bg-primary-light px-3 py-1 text-primary">Multi-outlet</span>
+              <span className="rounded-md bg-accent-light px-3 py-1 text-accent">GST-ready</span>
+              <span className="rounded-md bg-background px-3 py-1 text-text-muted">Role-based access</span>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/menu">
-                <Button className="min-h-11 px-6">Explore Menu</Button>
+                <Button className="min-h-11 px-6">View catalogue</Button>
               </Link>
               <Link to="/contact">
                 <Button variant="outline" className="min-h-11 px-6">
@@ -50,22 +49,22 @@ export function PublicHomePage() {
               </Link>
             </div>
           </div>
-          <div className="rs-fade-up rs-fade-up-delay">
+          <div className="fp-fade-up fp-fade-up-delay">
             <BrandHero />
           </div>
         </div>
       </section>
 
-      <section className="border-y border-[#E0DDD5] bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
+      <section className="border-y border-border bg-surface">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-3">
           {[
             { title: 'Multi-outlet management', body: 'Run products, menus, and operations across franchise outlets from one place.' },
             { title: 'Fast POS billing', body: 'GST-ready billing for day-to-day sales at every outlet.' },
             { title: 'Sales and reporting', body: 'Track performance and support franchise operational audits.' },
           ].map((item) => (
-            <article key={item.title} className="text-center md:text-left">
-              <h2 className="font-serif text-2xl font-bold text-[#0D4F2E]">{item.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#4A4A46]">{item.body}</p>
+            <article key={item.title} className="rounded-lg border border-border bg-background px-5 py-6">
+              <h2 className="text-xl font-semibold text-primary">{item.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">{item.body}</p>
             </article>
           ))}
         </div>
@@ -74,11 +73,11 @@ export function PublicHomePage() {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">Catalogue</p>
-            <h2 className="mt-1 font-serif text-3xl font-bold text-[#0D4F2E]">Featured products</h2>
+            <p className="text-xs font-semibold uppercase tracking-[.18em] text-accent">Catalogue</p>
+            <h2 className="mt-1 text-3xl font-bold tracking-tight text-primary">Featured products</h2>
           </div>
-          <Link to="/menu" className="text-sm font-semibold text-[#1A7A4A] hover:underline">
-            View full menu →
+          <Link to="/menu" className="ui-link text-sm">
+            View full catalogue →
           </Link>
         </div>
         {productsQuery.isLoading ? <LoadingBlock label="Loading menu…" /> : null}
@@ -86,7 +85,7 @@ export function PublicHomePage() {
           <ErrorBanner message="Unable to load featured products right now." />
         ) : null}
         {!productsQuery.isLoading && !productsQuery.isError && !featured.length ? (
-          <p className="rounded-2xl bg-white px-6 py-10 text-center text-sm text-[#8A8A84]">
+          <p className="rounded-lg border border-dashed border-border bg-surface px-6 py-10 text-center text-sm text-text-muted">
             Products will appear here when they are published.
           </p>
         ) : null}
@@ -96,10 +95,10 @@ export function PublicHomePage() {
               <Link
                 key={product.id}
                 to="/menu"
-                className="group overflow-hidden rounded-2xl border border-[#E0DDD5] bg-white shadow-[0_8px_30px_rgba(13,79,46,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(13,79,46,0.08)]"
+                className="group overflow-hidden rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-elevated)]"
               >
                 <div
-                  className="aspect-[4/3] bg-[#F3F1EB]"
+                  className="aspect-[4/3] bg-background"
                   style={{ borderBottom: `3px solid ${categoryColor(product.category_name)}` }}
                 >
                   <ProductImage
@@ -110,12 +109,12 @@ export function PublicHomePage() {
                   />
                 </div>
                 <div className="px-4 py-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[.12em] text-[#8A8A84]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[.12em] text-text-muted">
                     {product.category_name}
                   </p>
-                  <h3 className="mt-1 font-serif text-xl font-bold text-[#1A1A18]">{product.name}</h3>
+                  <h3 className="mt-1 text-lg font-semibold text-text">{product.name}</h3>
                   {product.description ? (
-                    <p className="mt-1 line-clamp-2 text-sm text-[#4A4A46]">{product.description}</p>
+                    <p className="mt-1 line-clamp-2 text-sm text-text-muted">{product.description}</p>
                   ) : null}
                 </div>
               </Link>
@@ -124,10 +123,10 @@ export function PublicHomePage() {
         ) : null}
       </section>
 
-      <section className="bg-[#0D4F2E] text-white">
+      <section className="bg-primary-dark text-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center">
           <div>
-            <h2 className="font-serif text-3xl font-bold">See {APP_NAME} in action</h2>
+            <h2 className="text-3xl font-bold tracking-tight">See {APP_NAME} in action</h2>
             <p className="mt-2 max-w-lg text-sm text-white/70">
               Browse the gallery, or send us a message about franchise operations.
             </p>

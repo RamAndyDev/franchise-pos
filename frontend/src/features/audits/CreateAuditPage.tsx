@@ -112,11 +112,11 @@ export function CreateAuditPage() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Link to="/audit" className="text-sm text-[#1A7A4A]">
+      <Link to="/audit" className="ui-link text-sm">
         ← Back to Audits
       </Link>
-      <h1 className="mt-2 font-serif text-2xl font-bold text-[#1A1A18]">Create Audit</h1>
-      <p className="mt-1 text-sm text-[#8A8A84]">
+      <h1 className="mt-2 ui-page-title">Create Audit</h1>
+      <p className="mt-1 text-sm text-text-muted">
         Complete all 10 checklist items. Overall result is calculated automatically.
       </p>
 
@@ -126,7 +126,7 @@ export function CreateAuditPage() {
         </div>
       ) : null}
 
-      <div className="mt-5 grid gap-3 rounded-xl border border-[#E0DDD5] bg-white p-4 sm:grid-cols-2">
+      <div className="ui-card mt-5 grid gap-3 p-4 sm:grid-cols-2">
         {isAdmin ? (
           <SelectField
             label="Franchise"
@@ -151,13 +151,13 @@ export function CreateAuditPage() {
           onChange={(event) => setAuditDate(event.target.value > today ? today : event.target.value)}
         />
         <div className="sm:col-span-2">
-          <div className="mb-1 text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
+          <div className="mb-1 text-[11px] font-semibold uppercase tracking-[.06em] text-text-muted">
             Overall Result
           </div>
           {overall ? (
             <Badge tone={auditStatusTone(overall)}>{auditStatusLabel(overall)}</Badge>
           ) : (
-            <span className="text-sm text-[#8A8A84]">Select checklist statuses</span>
+            <span className="text-sm text-text-muted">Select checklist statuses</span>
           )}
         </div>
       </div>
@@ -166,8 +166,8 @@ export function CreateAuditPage() {
         {FRANCHISE_OPERATIONAL_CHECKLIST.map((item) => {
           const draft = items[item.item_key];
           return (
-            <div key={item.item_key} className="rounded-xl border border-[#E0DDD5] bg-white p-4">
-              <div className="text-sm font-semibold text-[#1A1A18]">{item.label}</div>
+            <div key={item.item_key} className="ui-card p-4">
+              <div className="text-sm font-semibold text-text">{item.label}</div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {STATUS_OPTIONS.map((status) => {
                   const selected = draft.status === status;
@@ -176,14 +176,14 @@ export function CreateAuditPage() {
                       key={status}
                       type="button"
                       onClick={() => setItemStatus(item.item_key, status)}
-                      className={`rounded-lg border-2 px-3 py-2 text-[12px] font-bold tracking-[.04em] ${
+                      className={`rounded-md border px-3 py-2 text-[12px] font-bold tracking-[.04em] ${
                         selected
                           ? status === 'PASS'
-                            ? 'border-[#1A7A4A] bg-[#1A7A4A] text-white'
+                            ? 'border-success bg-success text-white'
                             : status === 'NEEDS_ATTENTION'
-                              ? 'border-[#D97706] bg-[#D97706] text-white'
-                              : 'border-[#C00000] bg-[#C00000] text-white'
-                          : 'border-[#E0DDD5] bg-white text-[#4A4A46] hover:bg-[#FDFAF4]'
+                              ? 'border-warning bg-warning text-white'
+                              : 'border-error bg-error text-white'
+                          : 'border-border bg-surface text-text-muted hover:bg-background'
                       }`}
                     >
                       {auditStatusLabel(status)}
@@ -192,11 +192,9 @@ export function CreateAuditPage() {
                 })}
               </div>
               <label className="mt-3 block">
-                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
-                  Remarks
-                </span>
+                <span className="ui-label">Remarks</span>
                 <input
-                  className="w-full rounded-lg border border-[#E0DDD5] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1A7A4A]"
+                  className="ui-input"
                   value={draft.remarks}
                   onChange={(event) => setItemRemarks(item.item_key, event.target.value)}
                   placeholder="Optional"
@@ -207,12 +205,10 @@ export function CreateAuditPage() {
         })}
       </div>
 
-      <label className="mt-5 block rounded-xl border border-[#E0DDD5] bg-white p-4">
-        <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[.06em] text-[#8A8A84]">
-          General Remarks
-        </span>
+      <label className="ui-card mt-5 block p-4">
+        <span className="ui-label">General Remarks</span>
         <textarea
-          className="min-h-[96px] w-full rounded-lg border border-[#E0DDD5] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1A7A4A]"
+          className="ui-input min-h-[96px]"
           value={remarks}
           onChange={(event) => setRemarks(event.target.value)}
           placeholder="Optional"

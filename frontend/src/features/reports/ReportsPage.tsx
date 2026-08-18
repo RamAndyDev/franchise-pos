@@ -47,14 +47,14 @@ export function ReportsPage() {
     <div className="mx-auto max-w-[860px]">
       <div className="mb-3.5 flex items-center justify-between gap-3">
         <div>
-          <h1 className="font-serif text-xl font-bold text-[#1A1A18]">Sales Reports</h1>
-          <p className="text-xs text-[#8A8A84]">Performance overview</p>
+          <h1 className="text-xl font-bold text-text">Sales Reports</h1>
+          <p className="text-xs text-text-muted">Performance overview</p>
         </div>
         <select
           aria-label="Report period"
           value={period}
           onChange={(event) => setPeriod(event.target.value as ReportPeriod)}
-          className="rounded-[7px] border border-[#E0DDD5] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#1A7A4A]"
+          className="ui-input w-auto min-h-9 px-2.5 py-1.5 text-xs"
         >
           <option value="today">Today</option>
           <option value="7d">Last 7 days</option>
@@ -79,49 +79,49 @@ export function ReportsPage() {
           </div>
 
           <div className="grid gap-2.5 md:grid-cols-2">
-            <div className="rounded-[10px] border border-[#E0DDD5] bg-white p-3.5">
-              <div className="mb-2.5 text-[13px] font-semibold text-[#1A1A18]">Top Products</div>
+            <div className="ui-card p-3.5">
+              <div className="mb-2.5 text-[13px] font-semibold text-text">Top Products</div>
               {products.length === 0 ? (
-                <p className="text-xs text-[#8A8A84]">No sales yet</p>
+                <p className="text-xs text-text-muted">No sales yet</p>
               ) : (
                 products.map((product, index) => (
                   <div
                     key={product.product_name}
-                    className="flex items-center gap-2 border-b border-[#E0DDD5] py-1.5 last:border-b-0"
+                    className="flex items-center gap-2 border-b border-border py-1.5 last:border-b-0"
                   >
                     <div
                       className={`flex h-[18px] w-[18px] items-center justify-center rounded-full text-[9px] font-bold ${
-                        index < 3 ? 'bg-[#1A7A4A] text-white' : 'bg-[#E6F4EC] text-[#8A8A84]'
+                        index < 3 ? 'bg-primary text-white' : 'bg-primary-light text-text-muted'
                       }`}
                     >
                       {index + 1}
                     </div>
-                    <div className="flex-1 text-xs text-[#1A1A18]">{product.product_name}</div>
-                    <div className="text-[10px] text-[#8A8A84]">{product.quantity}</div>
-                    <div className="text-xs font-semibold text-[#1A7A4A]">{formatINR(product.revenue)}</div>
+                    <div className="flex-1 text-xs text-text">{product.product_name}</div>
+                    <div className="text-[10px] text-text-muted">{product.quantity}</div>
+                    <div className="text-xs font-semibold text-accent">{formatINR(product.revenue)}</div>
                   </div>
                 ))
               )}
             </div>
 
             <div className="flex flex-col gap-2.5">
-              <div className="rounded-[10px] border border-[#E0DDD5] bg-white p-3.5">
-                <div className="mb-2 text-[13px] font-semibold text-[#1A1A18]">Payment Methods</div>
+              <div className="ui-card p-3.5">
+                <div className="mb-2 text-[13px] font-semibold text-text">Payment Methods</div>
                 {payments.map((row) => (
                   <div
                     key={row.payment_method}
-                    className="flex justify-between border-b border-[#E0DDD5] py-1.5 text-xs last:border-b-0"
+                    className="flex justify-between border-b border-border py-1.5 text-xs last:border-b-0"
                   >
-                    <span className="text-[#4A4A46]">{paymentLabel(row.payment_method)}</span>
-                    <span className="font-semibold text-[#1A1A18]">{formatINR(row.amount)}</span>
+                    <span className="text-text-muted">{paymentLabel(row.payment_method)}</span>
+                    <span className="font-semibold text-text">{formatINR(row.amount)}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-[10px] border border-[#E0DDD5] bg-white p-3.5">
-                <div className="mb-2 text-[13px] font-semibold text-[#1A1A18]">Recent Bills</div>
+              <div className="ui-card p-3.5">
+                <div className="mb-2 text-[13px] font-semibold text-text">Recent Bills</div>
                 {recentBills.length === 0 ? (
-                  <p className="text-xs text-[#8A8A84]">No bills yet</p>
+                  <p className="text-xs text-text-muted">No bills yet</p>
                 ) : (
                   recentBills.map((bill) => {
                     const when = formatBillDateTime(bill.completed_at);
@@ -129,13 +129,13 @@ export function ReportsPage() {
                       <Link
                         key={bill.id}
                         to={`/bills/${bill.id}`}
-                        className="flex justify-between border-b border-[#E0DDD5] py-1.5 text-[11px] last:border-b-0 hover:bg-[#FDFAF4]"
+                        className="flex justify-between border-b border-border py-1.5 text-[11px] last:border-b-0 hover:bg-background"
                       >
                         <div>
-                          <span className="font-semibold text-[#1A1A18]">{bill.bill_number}</span>
-                          <span className="ml-1.5 text-[#8A8A84]">{when.time}</span>
+                          <span className="font-semibold text-text">{bill.bill_number}</span>
+                          <span className="ml-1.5 text-text-muted">{when.time}</span>
                         </div>
-                        <span className="font-semibold text-[#1A7A4A]">{formatINR(bill.total_amount)}</span>
+                        <span className="font-semibold text-accent">{formatINR(bill.total_amount)}</span>
                       </Link>
                     );
                   })

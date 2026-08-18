@@ -1,10 +1,10 @@
-/** Official RealStick brand mark for the public hero. Not a generated product photograph. */
+/** Official FranchisePOS brand mark for the public hero. */
 export function BrandHero() {
   return (
     <div className="relative mx-auto w-full max-w-[520px]">
       <img
-        src="/brand/realstick-brand.svg"
-        alt="RealStick — Real Fruits. Real Goodness."
+        src="/brand/franchise-pos-logo.svg"
+        alt="FranchisePOS logo"
         width={800}
         height={800}
         className="h-auto w-full object-contain"
@@ -15,7 +15,7 @@ export function BrandHero() {
   );
 }
 
-/** Decorative fruit-popsicle composition kept for non-hero uses. */
+/** Decorative brand composition kept for non-hero uses. */
 export function HeroArt() {
   return <BrandHero />;
 }

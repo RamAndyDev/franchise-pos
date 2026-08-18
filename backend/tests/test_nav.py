@@ -368,11 +368,11 @@ def test_public_home_uses_official_brand_image():
     home = (ROOT / 'frontend' / 'src' / 'features' / 'public' / 'HomePage.tsx').read_text(
         encoding='utf-8'
     )
-    brand = ROOT / 'frontend' / 'public' / 'brand' / 'realstick-brand.svg'
-    assert '/brand/realstick-brand.svg' in hero
+    brand = ROOT / 'frontend' / 'public' / 'brand' / 'franchise-pos-logo.svg'
+    assert '/brand/franchise-pos-logo.svg' in hero
     assert 'BrandHero' in home
     assert brand.exists()
-    assert 'RealStick' in brand.read_text(encoding='utf-8')
+    assert 'FranchisePOS' in brand.read_text(encoding='utf-8')
 
 
 def test_view_gallery_button_has_readable_contrast():

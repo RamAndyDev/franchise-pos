@@ -24,20 +24,20 @@ export function PublicHomePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-20">
           <div className="rs-fade-up">
             <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#1A7A4A]">
-              Natural Popsicles &amp; Kulfi
+              {APP_TAGLINE}
             </p>
             <h1 className="mt-3 font-serif text-4xl font-bold leading-tight text-[#0D4F2E] sm:text-5xl lg:text-6xl">
-              Real Fruits.
+              Run Your Franchise
               <br />
-              Real Goodness.
+              Smarter
             </h1>
             <p className="mt-5 max-w-md text-base leading-relaxed text-[#4A4A46] sm:text-lg">
-              Fresh, fruit-forward popsicles and kulfi — made without artificial colours, flavours, or
-              preservatives.
+              Manage products, menus, billing, sales, and day-to-day operations across your franchise
+              outlets from one place.
             </p>
             <div className="mt-4 flex flex-wrap gap-2 text-[13px] font-semibold text-[#0D4F2E]">
-              <span className="rounded-full bg-[#E6F4EC] px-3 py-1">Zero Artificial</span>
-              <span className="rounded-full bg-[#FFF4ED] px-3 py-1 text-[#E8621A]">Zero Preservatives</span>
+              <span className="rounded-full bg-[#E6F4EC] px-3 py-1">Multi-outlet</span>
+              <span className="rounded-full bg-[#FFF4ED] px-3 py-1 text-[#E8621A]">GST-ready</span>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/menu">
@@ -59,9 +59,9 @@ export function PublicHomePage() {
       <section className="border-y border-[#E0DDD5] bg-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
           {[
-            { title: 'Real fruit', body: 'Each stick starts with fruit you can taste.' },
-            { title: 'Clean recipes', body: 'Zero artificial. Zero preservatives.' },
-            { title: 'Made to share', body: 'Popsicles and kulfi for everyday moments.' },
+            { title: 'Multi-outlet management', body: 'Run products, menus, and operations across franchise outlets from one place.' },
+            { title: 'Fast POS billing', body: 'GST-ready billing for day-to-day sales at every outlet.' },
+            { title: 'Sales and reporting', body: 'Track performance and support franchise operational audits.' },
           ].map((item) => (
             <article key={item.title} className="text-center md:text-left">
               <h2 className="font-serif text-2xl font-bold text-[#0D4F2E]">{item.title}</h2>
@@ -74,8 +74,8 @@ export function PublicHomePage() {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">The menu</p>
-            <h2 className="mt-1 font-serif text-3xl font-bold text-[#0D4F2E]">A taste of RealStick</h2>
+            <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">Catalogue</p>
+            <h2 className="mt-1 font-serif text-3xl font-bold text-[#0D4F2E]">Featured products</h2>
           </div>
           <Link to="/menu" className="text-sm font-semibold text-[#1A7A4A] hover:underline">
             View full menu →
@@ -87,7 +87,7 @@ export function PublicHomePage() {
         ) : null}
         {!productsQuery.isLoading && !productsQuery.isError && !featured.length ? (
           <p className="rounded-2xl bg-white px-6 py-10 text-center text-sm text-[#8A8A84]">
-            New flavours are on the way.
+            Products will appear here when they are published.
           </p>
         ) : null}
         {featured.length ? (
@@ -127,9 +127,9 @@ export function PublicHomePage() {
       <section className="bg-[#0D4F2E] text-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center">
           <div>
-            <h2 className="font-serif text-3xl font-bold">See RealStick in season</h2>
+            <h2 className="font-serif text-3xl font-bold">See {APP_NAME} in action</h2>
             <p className="mt-2 max-w-lg text-sm text-white/70">
-              Browse the gallery for product moments, or send the team a message.
+              Browse the gallery, or send us a message about franchise operations.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

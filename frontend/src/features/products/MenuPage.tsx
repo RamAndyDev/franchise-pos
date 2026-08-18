@@ -250,7 +250,7 @@ export function MenuPage() {
           <div>
             <h2 className="font-serif text-base font-bold text-[#1A1A18]">Categories</h2>
             <p className="text-[11px] text-[#8A8A84]">
-              Initial RealStick menus plus any additional categories you add
+              Initial product categories plus any additional categories you add
             </p>
           </div>
           <Button

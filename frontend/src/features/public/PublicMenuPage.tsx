@@ -38,9 +38,9 @@ export function PublicMenuPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
       <PublicPageMeta title={`Menu | ${APP_NAME}`} />
       <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">Catalogue</p>
-      <h1 className="mt-2 font-serif text-4xl font-bold text-[#0D4F2E]">The Menu</h1>
+      <h1 className="mt-2 font-serif text-4xl font-bold text-[#0D4F2E]">Menu</h1>
       <p className="mt-3 max-w-2xl text-[#4A4A46]">
-        Natural popsicles and kulfi, grouped by collection. Prices are available at RealStick outlets.
+        Explore the products available at our outlets.
       </p>
 
       {loading ? <div className="mt-8"><LoadingBlock label="Loading menu…" /></div> : null}
@@ -78,7 +78,7 @@ export function PublicMenuPage() {
 
           {!visible.length ? (
             <div className="mt-10">
-              <EmptyState title="Menu coming soon" hint="Active flavours will appear here." />
+              <EmptyState title="Menu coming soon" hint="Active products will appear here." />
             </div>
           ) : (
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

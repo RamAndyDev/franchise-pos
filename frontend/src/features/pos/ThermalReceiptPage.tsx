@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 
 import { Button, ErrorBanner, LoadingBlock } from '../../components/ui';
+import { APP_NAME, APP_PUBLIC_DOMAIN, APP_TAGLINE } from '../../config/branding';
 import { useAuth } from '../auth/AuthProvider';
 import { fetchCompletedOrder } from '../../lib/ordersApi';
 import { apiErrorMessage } from '../franchises/status';
@@ -91,11 +92,11 @@ export function ThermalReceiptPage() {
 
       <div className="thermal-receipt mx-auto">
         <div className="center">
-          <div className="brand">RealStick™</div>
-          <div>Natural Popsicles & Kulfi</div>
+          <div className="brand">{APP_NAME}</div>
+          <div>{APP_TAGLINE}</div>
           <div>{order.franchise_name || 'Outlet'}</div>
           {address ? <div>{address}</div> : null}
-          <div>realstick.in</div>
+          {APP_PUBLIC_DOMAIN ? <div>{APP_PUBLIC_DOMAIN}</div> : null}
         </div>
         <hr />
         <div>Bill No: {order.bill_number}</div>
@@ -189,9 +190,9 @@ export function ThermalReceiptPage() {
         </table>
         <hr />
         <div className="center footer">
-          <div>Real Fruits. Real Goodness.</div>
-          <div>Zero Artificial · Zero Preservatives</div>
-          <div>Thank you! Visit again 🍡</div>
+          <div>{APP_NAME}</div>
+          <div>{APP_TAGLINE}</div>
+          <div>Thank you! Visit again</div>
         </div>
       </div>
     </div>

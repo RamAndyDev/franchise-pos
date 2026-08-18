@@ -38,7 +38,7 @@ export function PublicGalleryPage() {
       <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">Moments</p>
       <h1 className="mt-2 font-serif text-4xl font-bold text-[#0D4F2E]">Gallery</h1>
       <p className="mt-3 max-w-2xl text-[#4A4A46]">
-        Product images, videos, and notes from people who have tasted RealStick.
+        Explore our products, outlets, and brand experience.
       </p>
 
       {query.isLoading ? <div className="mt-8"><LoadingBlock label="Loading gallery…" /></div> : null}
@@ -66,7 +66,7 @@ export function PublicGalleryPage() {
               >
                 <img
                   src={item.media_url ?? ''}
-                  alt={item.title || item.caption || 'RealStick gallery image'}
+                  alt={item.title || item.caption || `${APP_NAME} gallery image`}
                   className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                 />
                 {item.title ? (
@@ -85,7 +85,7 @@ export function PublicGalleryPage() {
             {grouped.videos.map((item) => (
               <article key={item.id} className="overflow-hidden rounded-2xl bg-black shadow">
                 <div className="aspect-video">
-                  <VideoEmbedFrame url={item.media_url ?? ''} title={item.title || 'RealStick video'} />
+                  <VideoEmbedFrame url={item.media_url ?? ''} title={item.title || `${APP_NAME} video`} />
                 </div>
                 {item.title ? (
                   <div className="bg-white px-4 py-3 text-sm font-medium">{item.title}</div>
@@ -136,7 +136,7 @@ export function PublicGalleryPage() {
           </button>
           <img
             src={lightbox.media_url}
-            alt={lightbox.title || lightbox.caption || 'RealStick gallery image'}
+            alt={lightbox.title || lightbox.caption || `${APP_NAME} gallery image`}
             className="max-h-[85vh] max-w-full rounded-xl object-contain"
             onClick={(event) => event.stopPropagation()}
           />

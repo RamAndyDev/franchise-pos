@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 
-import { APP_NAME, APP_TAGLINE } from '../../config/branding';
+import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from '../../config/branding';
 import { PUBLIC_NAV } from '../../features/auth/nav';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 
@@ -109,7 +109,7 @@ export function PublicLayout() {
           <div>
             <div className="font-serif text-2xl font-bold">{APP_NAME}</div>
             <p className="mt-2 text-sm text-white/70">{APP_TAGLINE}</p>
-            <p className="mt-1 text-sm text-white/55">Real Fruits. Real Goodness.</p>
+            <p className="mt-1 text-sm text-white/55">{APP_DESCRIPTION}</p>
           </div>
           <nav aria-label="Footer">
             <div className="text-xs font-semibold uppercase tracking-[.14em] text-white/45">Explore</div>
@@ -125,7 +125,7 @@ export function PublicLayout() {
           </nav>
           <div>
             <div className="text-xs font-semibold uppercase tracking-[.14em] text-white/45">Visit</div>
-            <p className="mt-3 text-sm text-white/70">Zero Artificial · Zero Preservatives</p>
+            <p className="mt-3 text-sm text-white/70">Staff and POS access for franchise operations.</p>
             <p className="mt-6 text-xs text-white/40">
               <Link to="/login" className="hover:text-white/70">
                 Staff / POS Login

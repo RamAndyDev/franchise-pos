@@ -1,4 +1,4 @@
-/** Accent colors for known RealStick menus; unknown names fall back to brand green. */
+/** Accent colors for known product categories; unknown names fall back to brand green. */
 export const CATEGORY_COLORS: Record<string, string> = {
   'Zest Collection': '#D97706',
   'Garden Collection': '#EC4899',

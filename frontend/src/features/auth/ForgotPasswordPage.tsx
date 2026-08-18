@@ -66,7 +66,7 @@ export function ForgotPasswordPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               className="mt-2 w-full rounded-lg border border-[#E0DDD5] px-3 py-3 outline-none focus:border-[#1A7A4A]"
-              placeholder="you@realstick.in"
+              placeholder="you@example.com"
             />
           </label>
 

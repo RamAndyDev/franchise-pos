@@ -66,13 +66,14 @@ export function ContactPage() {
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
       <PublicPageMeta title={`Contact | ${APP_NAME}`} />
       <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">Say hello</p>
-      <h1 className="mt-2 font-serif text-4xl font-bold text-[#0D4F2E]">Contact us</h1>
+      <h1 className="mt-2 font-serif text-4xl font-bold text-[#0D4F2E]">Contact {APP_NAME}</h1>
       <p className="mt-3 max-w-2xl text-[#4A4A46]">
-        Send a message to the RealStick team. Choose an enquiry type so we can route it correctly.
+        Have a question about {APP_NAME} or want to learn how it can support your franchise
+        operations? Send us an enquiry.
       </p>
 
       <section className="mt-8 rounded-3xl bg-[#0D4F2E] p-6 text-white shadow-[0_8px_30px_rgba(13,79,46,0.12)] sm:p-8">
-        <h2 className="font-serif text-2xl font-bold">Contact RealStick</h2>
+        <h2 className="font-serif text-2xl font-bold">Contact {APP_NAME}</h2>
         <p className="mt-2 text-sm text-white/70">Reach the team directly when a number or email is configured.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <DirectAction
@@ -99,7 +100,9 @@ export function ContactPage() {
       >
         {done ? (
           <div className="mb-4">
-            <SuccessBanner message="Thank you. The RealStick team will contact you." />
+            <SuccessBanner
+              message={`Thank you for contacting ${APP_NAME}. Our team will get back to you soon.`}
+            />
           </div>
         ) : null}
         {mutation.isError ? (

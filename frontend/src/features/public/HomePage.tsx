@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 import { Button, ErrorBanner, LoadingBlock } from '../../components/ui';
 import { PublicPageMeta } from '../../components/layout/PublicLayout';
+import { APP_NAME, APP_TAGLINE } from '../../config/branding';
 import { fetchPublicProducts } from '../../lib/publicApi';
 import { ProductImage } from '../products/ProductImage';
 import { categoryColor } from '../products/categoryColors';
@@ -17,7 +18,7 @@ export function PublicHomePage() {
 
   return (
     <>
-      <PublicPageMeta title="RealStick™ — Natural Popsicles & Kulfi" />
+      <PublicPageMeta title={`${APP_NAME} — ${APP_TAGLINE}`} />
 
       <section className="overflow-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-20">

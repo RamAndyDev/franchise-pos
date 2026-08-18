@@ -7,12 +7,12 @@ from app.db.supabase import get_supabase
 router = APIRouter(tags=['health'])
 
 _CONNECTED_CODES = frozenset({'PGRST205', '42P01'})
-_PROBE_TABLE = 'realstick_health_probe'
+_PROBE_TABLE = 'franchisepos_health_probe'
 
 
 @router.get('/health')
 def health():
-    return {'status': 'ok', 'service': 'realstick-api'}
+    return {'status': 'ok', 'service': 'franchisepos-api'}
 
 
 @router.get(
@@ -27,12 +27,12 @@ def health_database():
         get_supabase().table(_PROBE_TABLE).select('*').limit(1).execute()
     except APIError as exc:
         if exc.code in _CONNECTED_CODES:
-            return {'status': 'ok', 'service': 'realstick-api', 'database': 'connected'}
+            return {'status': 'ok', 'service': 'franchisepos-api', 'database': 'connected'}
         return _database_unavailable()
     except Exception:
         return _database_unavailable()
 
-    return {'status': 'ok', 'service': 'realstick-api', 'database': 'connected'}
+    return {'status': 'ok', 'service': 'franchisepos-api', 'database': 'connected'}
 
 
 def _database_unavailable():
@@ -40,7 +40,7 @@ def _database_unavailable():
         status_code=503,
         content={
             'status': 'error',
-            'service': 'realstick-api',
+            'service': 'franchisepos-api',
             'database': 'disconnected',
             'message': 'Unable to connect to the database.',
         },

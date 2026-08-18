@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
 
-const DEFAULT_DESCRIPTION =
-  'RealStick — Natural Popsicles & Kulfi. Real Fruits. Real Goodness. Zero artificial colours, flavours, or preservatives.';
+import { APP_DESCRIPTION, APP_NAME } from '../../config/branding';
 
-export function useDocumentMeta(title: string, description: string = DEFAULT_DESCRIPTION) {
+export function useDocumentMeta(title: string = APP_NAME, description: string = APP_DESCRIPTION) {
   useEffect(() => {
     document.title = title;
     let meta = document.querySelector('meta[name="description"]');

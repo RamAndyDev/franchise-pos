@@ -8,7 +8,7 @@ from app.modules.settings import router as admin_settings_router
 
 settings = get_settings()
 
-app = FastAPI(title='RealStick Enterprise API', version='0.1.0')
+app = FastAPI(title='FranchisePOS API', version='0.1.0')
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,

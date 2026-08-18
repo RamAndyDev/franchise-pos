@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 
+import { APP_NAME, APP_TAGLINE } from '../../config/branding';
 import { PUBLIC_NAV } from '../../features/auth/nav';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 
@@ -28,9 +29,9 @@ export function PublicLayout() {
       </a>
       <header className="sticky top-0 z-30 border-b border-[#E0DDD5]/80 bg-[#FDFAF4]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link to="/" className="group flex min-h-11 items-center gap-2" aria-label="RealStick home">
+          <Link to="/" className="group flex min-h-11 items-center gap-2" aria-label={`${APP_NAME} home`}>
             <span className="font-serif text-2xl font-bold tracking-tight text-[#0D4F2E] sm:text-[1.7rem]">
-              RealStick™
+              {APP_NAME}
             </span>
           </Link>
 
@@ -106,8 +107,8 @@ export function PublicLayout() {
       <footer className="mt-auto border-t border-[#E0DDD5] bg-[#0D4F2E] text-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
           <div>
-            <div className="font-serif text-2xl font-bold">RealStick™</div>
-            <p className="mt-2 text-sm text-white/70">Natural Popsicles &amp; Kulfi</p>
+            <div className="font-serif text-2xl font-bold">{APP_NAME}</div>
+            <p className="mt-2 text-sm text-white/70">{APP_TAGLINE}</p>
             <p className="mt-1 text-sm text-white/55">Real Fruits. Real Goodness.</p>
           </div>
           <nav aria-label="Footer">
@@ -133,7 +134,7 @@ export function PublicLayout() {
           </div>
         </div>
         <div className="border-t border-white/10 px-4 py-4 text-center text-[11px] text-white/35 sm:px-6">
-          RealStick. Natural popsicles and kulfi.
+          {APP_NAME}. {APP_TAGLINE}.
         </div>
       </footer>
     </div>

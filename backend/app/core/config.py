@@ -2,6 +2,8 @@ from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+APP_NAME = 'FranchisePOS'
+
 
 class Settings(BaseSettings):
     app_env: str = 'development'
@@ -17,7 +19,7 @@ class Settings(BaseSettings):
     resend_api_key: str | None = None
     contact_to_email: str | None = None
     contact_from_email: str | None = None
-    # Public "Contact RealStick" actions. Optional — never invent missing values.
+    # Public contact actions. Optional — never invent missing values.
     public_contact_phone: str | None = None
     public_contact_whatsapp: str | None = None
     public_contact_email: str | None = None

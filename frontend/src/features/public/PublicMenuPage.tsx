@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { PublicPageMeta } from '../../components/layout/PublicLayout';
 import { EmptyState, ErrorBanner, LoadingBlock } from '../../components/ui';
+import { APP_NAME } from '../../config/branding';
 import { fetchPublicCategories, fetchPublicProducts } from '../../lib/publicApi';
 import { apiErrorMessage } from '../franchises/status';
 import { ProductImage } from '../products/ProductImage';
@@ -35,7 +36,7 @@ export function PublicMenuPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
-      <PublicPageMeta title="Menu | RealStick" />
+      <PublicPageMeta title={`Menu | ${APP_NAME}`} />
       <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">Catalogue</p>
       <h1 className="mt-2 font-serif text-4xl font-bold text-[#0D4F2E]">The Menu</h1>
       <p className="mt-3 max-w-2xl text-[#4A4A46]">

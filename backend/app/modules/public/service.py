@@ -17,7 +17,7 @@ from app.modules.public.schemas import (
     PublicProductListResponse,
 )
 
-THANK_YOU_MESSAGE = 'Thank you. The RealStick team will contact you.'
+THANK_YOU_MESSAGE = 'Thank you for contacting FranchisePOS. Our team will get back to you soon.'
 
 
 def client_ip(request: Request) -> str:

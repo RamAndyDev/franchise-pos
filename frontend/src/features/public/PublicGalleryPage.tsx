@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { PublicPageMeta } from '../../components/layout/PublicLayout';
 import { EmptyState, ErrorBanner, LoadingBlock } from '../../components/ui';
+import { APP_NAME } from '../../config/branding';
 import { fetchPublicGallery } from '../../lib/publicApi';
 import type { PublicGalleryItem } from '../../types/public';
 import { apiErrorMessage } from '../franchises/status';
@@ -33,7 +34,7 @@ export function PublicGalleryPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
-      <PublicPageMeta title="Gallery | RealStick" />
+      <PublicPageMeta title={`Gallery | ${APP_NAME}`} />
       <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">Moments</p>
       <h1 className="mt-2 font-serif text-4xl font-bold text-[#0D4F2E]">Gallery</h1>
       <p className="mt-3 max-w-2xl text-[#4A4A46]">

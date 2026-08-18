@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { LogOut, Menu, X } from 'lucide-react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
+import { APP_NAME, APP_SHORT_NAME } from '../../config/branding';
 import { useAuth } from '../../features/auth/AuthProvider';
 import { navForRole } from '../../features/auth/nav';
 
@@ -97,7 +98,7 @@ export function AppShell() {
           >
             {drawerOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-          <div className="font-serif text-xl font-bold">RealStick™</div>
+          <div className="font-serif text-xl font-bold">{APP_SHORT_NAME}</div>
         </header>
       ) : null}
 
@@ -121,7 +122,7 @@ export function AppShell() {
         }
       >
         <div className="shrink-0 border-b border-white/10 px-5 py-5">
-          <div className="font-serif text-2xl font-bold">RealStick™</div>
+          <div className="font-serif text-2xl font-bold">{APP_NAME}</div>
           <div className="mt-1 text-[10px] uppercase tracking-[.18em] text-white/45">
             Enterprise
           </div>

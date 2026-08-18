@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 
+import { APP_NAME } from '../../config/branding';
 import { useAuth } from './AuthProvider';
 
 /** Password-reset request foundation (Supabase email recovery). */
@@ -32,7 +33,7 @@ export function ForgotPasswordPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#0D4F2E] p-5">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center text-white">
-          <div className="font-serif text-5xl font-bold">RealStick™</div>
+          <div className="font-serif text-5xl font-bold">{APP_NAME}</div>
           <div className="mt-2 text-xs uppercase tracking-[.2em] text-white/45">
             Password reset for email accounts
           </div>

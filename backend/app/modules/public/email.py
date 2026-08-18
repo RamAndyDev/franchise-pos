@@ -6,7 +6,7 @@ import logging
 
 import httpx
 
-from app.core.config import get_settings
+from app.core.config import APP_NAME, get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +40,7 @@ def send_contact_email(
 
     safe_name = _strip_header_value(name)[:120]
     safe_type = _strip_header_value(enquiry_type)[:40]
-    subject = _strip_header_value(f'RealStick Website Enquiry ({safe_type}) - {safe_name}')
+    subject = _strip_header_value(f'{APP_NAME} Website Enquiry ({safe_type}) - {safe_name}')
     body = (
         f'Enquiry type: {safe_type}\n'
         f'Name: {name}\n'

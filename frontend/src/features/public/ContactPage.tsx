@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 
 import { PublicPageMeta } from '../../components/layout/PublicLayout';
 import { Button, ErrorBanner, Field, SelectField, SuccessBanner } from '../../components/ui';
+import { APP_NAME } from '../../config/branding';
 import {
   fetchContactOptions,
   submitContactEnquiry,
@@ -63,7 +64,7 @@ export function ContactPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
-      <PublicPageMeta title="Contact | RealStick" />
+      <PublicPageMeta title={`Contact | ${APP_NAME}`} />
       <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">Say hello</p>
       <h1 className="mt-2 font-serif text-4xl font-bold text-[#0D4F2E]">Contact us</h1>
       <p className="mt-3 max-w-2xl text-[#4A4A46]">

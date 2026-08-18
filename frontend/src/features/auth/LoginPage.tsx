@@ -4,10 +4,11 @@ import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from './AuthProvider';
 import { staffLandingPath } from './nav';
 import { useDocumentMeta } from '../../components/seo/useDocumentMeta';
+import { APP_NAME } from '../../config/branding';
 
 export function LoginPage() {
   const { signIn, session, profile, loading } = useAuth();
-  useDocumentMeta('Staff Login | RealStick', 'Staff and POS login for RealStick Enterprise.');
+  useDocumentMeta(`Staff Login | ${APP_NAME}`, `Staff and POS login for ${APP_NAME}.`);
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -36,7 +37,7 @@ export function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#0D4F2E] p-5">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center text-white">
-          <div className="font-serif text-5xl font-bold">RealStick™</div>
+          <div className="font-serif text-5xl font-bold">{APP_NAME}</div>
           <div className="mt-2 text-xs uppercase tracking-[.2em] text-white/45">
             Billing & Management System
           </div>

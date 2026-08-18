@@ -1,4 +1,5 @@
 import { Badge } from '../../components/ui';
+import { APP_NAME } from '../../config/branding';
 import { useAuth } from './AuthProvider';
 import { formatDate } from '../franchises/status';
 import { roleLabel, roleTone } from '../users/labels';
@@ -13,7 +14,7 @@ export function ProfilePage() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="font-serif text-2xl font-bold text-[#1A1A18]">My Profile</h1>
-      <p className="mt-1 text-sm text-[#8A8A84]">Your application profile from RealStick Enterprise.</p>
+      <p className="mt-1 text-sm text-[#8A8A84]">Your application profile from {APP_NAME}.</p>
 
       <div className="mt-5 rounded-xl border border-[#E0DDD5] bg-white p-6">
         <dl className="grid gap-3 text-sm sm:grid-cols-2">

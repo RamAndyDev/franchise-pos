@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom';
 
 import { PublicPageMeta } from '../../components/layout/PublicLayout';
 import { Button } from '../../components/ui';
+import { APP_NAME } from '../../config/branding';
 
 export function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:py-16">
-      <PublicPageMeta title="About | RealStick" />
+      <PublicPageMeta title={`About | ${APP_NAME}`} />
       <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#1A7A4A]">Our story</p>
       <h1 className="mt-2 font-serif text-4xl font-bold text-[#0D4F2E]">About RealStick</h1>
       <p className="mt-4 text-lg leading-relaxed text-[#4A4A46]">

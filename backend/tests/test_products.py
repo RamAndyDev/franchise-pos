@@ -23,15 +23,15 @@ GIF_BYTES = b'GIF89a' + b'\x00' * 64
 
 
 def _admin(auth_header_factory):
-    return auth_header_factory(ADMIN_ID, 'admin@realstick.in')
+    return auth_header_factory(ADMIN_ID, 'admin@example.com')
 
 
 def _owner(auth_header_factory):
-    return auth_header_factory(OWNER_ID, 'owner@realstick.in')
+    return auth_header_factory(OWNER_ID, 'owner@example.com')
 
 
 def _employee(auth_header_factory):
-    return auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in')
+    return auth_header_factory(EMPLOYEE_ID, 'employee@example.com')
 
 
 def test_admin_can_list_products(client, auth_header_factory):

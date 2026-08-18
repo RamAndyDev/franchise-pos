@@ -173,7 +173,7 @@ def fake_db():
             'id': str(FRANCHISE_A),
             'name': 'Hyderabad — Main Store',
             'code': 'HYD-MAIN',
-            'owner_email': 'owner@realstick.in',
+            'owner_email': 'owner@example.com',
             'address': 'Shop 2 & 3, Hyderabad',
             'city': 'Hyderabad',
             'state': 'Telangana',
@@ -267,9 +267,9 @@ def fake_db():
         },
     ]
     auth_users = [
-        SimpleNamespace(id=str(OWNER_ID), email='owner@realstick.in', password='OwnerPass12'),
-        SimpleNamespace(id=str(OWNER_CANDIDATE_ID), email='candidate@realstick.in'),
-        SimpleNamespace(id=str(ADMIN_ID), email='admin@realstick.in', password='AdminPass12'),
+        SimpleNamespace(id=str(OWNER_ID), email='owner@example.com', password='OwnerPass12'),
+        SimpleNamespace(id=str(OWNER_CANDIDATE_ID), email='candidate@example.com'),
+        SimpleNamespace(id=str(ADMIN_ID), email='admin@example.com', password='AdminPass12'),
         SimpleNamespace(
             id=str(EMPLOYEE_ID),
             email='emp001@employees.invalid',
@@ -413,7 +413,7 @@ def client(monkeypatch, fake_db):
 def make_access_token(
     *,
     user_id,
-    email: str | None = 'user@realstick.in',
+    email: str | None = 'user@example.com',
     private_key=None,
     kid: str = TEST_KID,
     issuer: str | None = None,

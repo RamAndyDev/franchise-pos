@@ -33,15 +33,15 @@ MIGRATION_FAIL_MESSAGE = (
 
 
 def _admin(auth_header_factory):
-    return auth_header_factory(ADMIN_ID, 'admin@realstick.in')
+    return auth_header_factory(ADMIN_ID, 'admin@example.com')
 
 
 def _owner(auth_header_factory):
-    return auth_header_factory(OWNER_ID, 'owner@realstick.in')
+    return auth_header_factory(OWNER_ID, 'owner@example.com')
 
 
 def _employee(auth_header_factory):
-    return auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in')
+    return auth_header_factory(EMPLOYEE_ID, 'employee@example.com')
 
 
 def _create_priced_product(client, auth_header_factory, *, name: str, master: float = 100):
@@ -166,7 +166,7 @@ def test_admin_cannot_create_employee(client, auth_header_factory):
         headers=_admin(auth_header_factory),
         json={
             'full_name': 'Admin Created Employee',
-            'email': 'admin.created.employee@realstick.in',
+            'email': 'admin.created.employee@example.com',
             'role': 'EMPLOYEE',
             'franchise_id': str(FRANCHISE_A),
         },

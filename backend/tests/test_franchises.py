@@ -13,7 +13,7 @@ from tests.conftest import (
 def test_admin_can_list_franchises(client, auth_header_factory):
     response = client.get(
         '/api/v1/admin/franchises',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
     assert response.status_code == 200
     body = response.json()
@@ -25,13 +25,13 @@ def test_admin_can_list_franchises(client, auth_header_factory):
 def test_admin_can_create_franchise(client, auth_header_factory):
     response = client.post(
         '/api/v1/admin/franchises',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={
             'name': 'Gachibowli Outlet',
             'city': 'Hyderabad',
             'state': 'Telangana',
             'address': 'Financial District',
-            'owner_email': 'gachi.owner@realstick.in',
+            'owner_email': 'gachi.owner@example.com',
             'tier': 'Founder',
             'open_date': '2026-09-01',
             'code': 'GACHI-01',
@@ -49,10 +49,10 @@ def test_admin_can_create_franchise(client, auth_header_factory):
 def test_admin_can_create_franchise_owner(client, auth_header_factory, fake_db):
     response = client.post(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owners',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={
             'full_name': 'New Outlet Owner',
-            'email': 'new.owner@realstick.in',
+            'email': 'new.owner@example.com',
             'phone': '9876543210',
         },
     )
@@ -63,7 +63,7 @@ def test_admin_can_create_franchise_owner(client, auth_header_factory, fake_db):
     assert body['owner']['full_name'] == 'New Outlet Owner'
     assert body['owner']['is_active'] is True
     assert body['franchise']['owner']['id'] == body['owner']['id']
-    assert body['franchise']['owner_email'] == 'new.owner@realstick.in'
+    assert body['franchise']['owner_email'] == 'new.owner@example.com'
 
     owner_id = body['owner']['id']
     profile = next(p for p in fake_db.tables['profiles'] if p['id'] == owner_id)
@@ -73,32 +73,32 @@ def test_admin_can_create_franchise_owner(client, auth_header_factory, fake_db):
     assert 'password' not in profile
 
     auth_emails = [u.email for u in fake_db.auth.admin._users]
-    assert 'new.owner@realstick.in' in auth_emails
-    assert any(item['email'] == 'new.owner@realstick.in' for item in fake_db.auth.admin.invites)
+    assert 'new.owner@example.com' in auth_emails
+    assert any(item['email'] == 'new.owner@example.com' for item in fake_db.auth.admin.invites)
 
 
 def test_owner_invite_fallback_sends_recovery_email(client, auth_header_factory, fake_db):
     fake_db.auth.admin.fail_next_invite = True
     response = client.post(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owners',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={
             'full_name': 'Fallback Owner',
-            'email': 'fallback.owner@realstick.in',
+            'email': 'fallback.owner@example.com',
         },
     )
     assert response.status_code == 201
     body = response.json()
     assert body['password_setup'] == 'recovery_email_sent'
     assert body['owner']['full_name'] == 'Fallback Owner'
-    assert any(item['email'] == 'fallback.owner@realstick.in' for item in fake_db.auth.recovery_emails)
+    assert any(item['email'] == 'fallback.owner@example.com' for item in fake_db.auth.recovery_emails)
 
 
 def test_created_owner_auth_and_profile_are_linked(client, auth_header_factory, fake_db):
     response = client.post(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owners',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
-        json={'full_name': 'Linked Owner', 'email': 'linked.owner@realstick.in'},
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
+        json={'full_name': 'Linked Owner', 'email': 'linked.owner@example.com'},
     )
     assert response.status_code == 201
     owner_id = response.json()['owner']['id']
@@ -111,13 +111,13 @@ def test_created_owner_auth_and_profile_are_linked(client, auth_header_factory, 
 def test_non_admin_cannot_create_franchise_owner(client, auth_header_factory):
     owner = client.post(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owners',
-        headers=auth_header_factory(OWNER_ID, 'owner@realstick.in'),
-        json={'full_name': 'Nope', 'email': 'nope@realstick.in'},
+        headers=auth_header_factory(OWNER_ID, 'owner@example.com'),
+        json={'full_name': 'Nope', 'email': 'nope@example.com'},
     )
     employee = client.post(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owners',
-        headers=auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in'),
-        json={'full_name': 'Nope', 'email': 'nope2@realstick.in'},
+        headers=auth_header_factory(EMPLOYEE_ID, 'employee@example.com'),
+        json={'full_name': 'Nope', 'email': 'nope2@example.com'},
     )
     assert owner.status_code == 403
     assert employee.status_code == 403
@@ -126,22 +126,22 @@ def test_non_admin_cannot_create_franchise_owner(client, auth_header_factory):
 def test_duplicate_or_invalid_owner_create_handled(client, auth_header_factory):
     invalid_email = client.post(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owners',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'full_name': 'Bad Email', 'email': 'not-an-email'},
     )
     assert invalid_email.status_code == 422
 
     missing_name = client.post(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owners',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
-        json={'full_name': '  ', 'email': 'blank.name@realstick.in'},
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
+        json={'full_name': '  ', 'email': 'blank.name@example.com'},
     )
     assert missing_name.status_code == 422
 
     duplicate = client.post(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owners',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
-        json={'full_name': 'Existing', 'email': 'owner@realstick.in'},
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
+        json={'full_name': 'Existing', 'email': 'owner@example.com'},
     )
     assert duplicate.status_code == 409
 
@@ -150,8 +150,8 @@ def test_create_owner_reassignment_deactivates_previous(client, auth_header_fact
     # FRANCHISE_A already has OWNER_ID as active owner.
     response = client.post(
         f'/api/v1/admin/franchises/{FRANCHISE_A}/owners',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
-        json={'full_name': 'Replacement Owner', 'email': 'replacement@realstick.in'},
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
+        json={'full_name': 'Replacement Owner', 'email': 'replacement@example.com'},
     )
     assert response.status_code == 201
     new_owner_id = response.json()['owner']['id']
@@ -173,24 +173,24 @@ def test_create_owner_reassignment_deactivates_previous(client, auth_header_fact
 def test_admin_can_assign_owner(client, auth_header_factory):
     response = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owner',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={
             'owner_profile_id': str(OWNER_CANDIDATE_ID),
-            'owner_email': 'candidate@realstick.in',
+            'owner_email': 'candidate@example.com',
         },
     )
     assert response.status_code == 200
     body = response.json()
     assert body['owner'] is not None
     assert body['owner']['id'] == str(OWNER_CANDIDATE_ID)
-    assert body['owner_email'] == 'candidate@realstick.in'
+    assert body['owner_email'] == 'candidate@example.com'
 
 
 def test_reassignment_via_assign_respects_active_owner_constraint(client, auth_header_factory, fake_db):
     # Promote candidate onto FRANCHISE_B (no prior owner).
     first = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owner',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'owner_profile_id': str(OWNER_CANDIDATE_ID)},
     )
     assert first.status_code == 200
@@ -210,13 +210,13 @@ def test_reassignment_via_assign_respects_active_owner_constraint(client, auth_h
         }
     )
     fake_db.auth.admin._users.append(
-        type('U', (), {'id': second_id, 'email': 'second@realstick.in'})()
+        type('U', (), {'id': second_id, 'email': 'second@example.com'})()
     )
 
     second = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owner',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
-        json={'owner_profile_id': second_id, 'owner_email': 'second@realstick.in'},
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
+        json={'owner_profile_id': second_id, 'owner_email': 'second@example.com'},
     )
     assert second.status_code == 200
 
@@ -237,7 +237,7 @@ def test_reassignment_via_assign_respects_active_owner_constraint(client, auth_h
 def test_admin_can_update_franchise(client, auth_header_factory):
     response = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_B}',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={
             'name': 'Secunderabad Express',
             'city': 'Secunderabad',
@@ -255,7 +255,7 @@ def test_admin_can_update_franchise(client, auth_header_factory):
 def test_admin_can_change_franchise_status(client, auth_header_factory):
     response = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_A}/status',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'status': 'SUSPENDED'},
     )
     assert response.status_code == 200
@@ -263,7 +263,7 @@ def test_admin_can_change_franchise_status(client, auth_header_factory):
 
     closed = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_A}/status',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'status': 'CLOSED'},
     )
     assert closed.status_code == 200
@@ -274,11 +274,11 @@ def test_admin_can_change_franchise_status(client, auth_header_factory):
 def test_non_admin_receives_403_on_franchise_list(client, auth_header_factory):
     owner = client.get(
         '/api/v1/admin/franchises',
-        headers=auth_header_factory(OWNER_ID, 'owner@realstick.in'),
+        headers=auth_header_factory(OWNER_ID, 'owner@example.com'),
     )
     employee = client.get(
         '/api/v1/admin/franchises',
-        headers=auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in'),
+        headers=auth_header_factory(EMPLOYEE_ID, 'employee@example.com'),
     )
     assert owner.status_code == 403
     assert employee.status_code == 403
@@ -287,35 +287,35 @@ def test_non_admin_receives_403_on_franchise_list(client, auth_header_factory):
 def test_invalid_franchise_data_rejected(client, auth_header_factory):
     bad_tier = client.post(
         '/api/v1/admin/franchises',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'name': 'Bad Tier Outlet', 'tier': 'Platinum'},
     )
     assert bad_tier.status_code == 422
 
     bad_email = client.post(
         '/api/v1/admin/franchises',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'name': 'Bad Email Outlet', 'owner_email': 'not-an-email'},
     )
     assert bad_email.status_code == 422
 
     bad_status = client.post(
         '/api/v1/admin/franchises',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'name': 'Bad Status Outlet', 'status': 'active'},
     )
     assert bad_status.status_code == 422
 
     missing_name = client.post(
         '/api/v1/admin/franchises',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'city': 'Hyderabad'},
     )
     assert missing_name.status_code == 422
 
     duplicate_code = client.post(
         '/api/v1/admin/franchises',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'name': 'Dup Code', 'code': 'HYD-MAIN'},
     )
     assert duplicate_code.status_code == 409
@@ -325,7 +325,7 @@ def test_duplicate_or_invalid_owner_assignment_rejected(client, auth_header_fact
     # Already active owner of FRANCHISE_A cannot be assigned to FRANCHISE_B
     conflict = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owner',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'owner_profile_id': str(OWNER_ID)},
     )
     assert conflict.status_code == 409
@@ -333,7 +333,7 @@ def test_duplicate_or_invalid_owner_assignment_rejected(client, auth_header_fact
     # SYSTEM_ADMIN cannot be owner
     admin_as_owner = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owner',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'owner_profile_id': str(ADMIN_ID)},
     )
     assert admin_as_owner.status_code == 400
@@ -341,7 +341,7 @@ def test_duplicate_or_invalid_owner_assignment_rejected(client, auth_header_fact
     # Unknown profile
     missing = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owner',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'owner_profile_id': str(uuid4())},
     )
     assert missing.status_code == 404
@@ -349,8 +349,8 @@ def test_duplicate_or_invalid_owner_assignment_rejected(client, auth_header_fact
     # Unknown email
     missing_email = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_B}/owner',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
-        json={'owner_email': 'nobody@realstick.in'},
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
+        json={'owner_email': 'nobody@example.com'},
     )
     assert missing_email.status_code == 404
 
@@ -358,7 +358,7 @@ def test_duplicate_or_invalid_owner_assignment_rejected(client, auth_header_fact
 def test_franchise_retrieval_works(client, auth_header_factory):
     response = client.get(
         f'/api/v1/admin/franchises/{FRANCHISE_A}',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
     assert response.status_code == 200
     body = response.json()
@@ -372,7 +372,7 @@ def test_franchise_retrieval_works(client, auth_header_factory):
 def test_application_retrieval_works(client, auth_header_factory):
     listed = client.get(
         '/api/v1/admin/franchise-applications',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
     assert listed.status_code == 200
     assert listed.json()['total'] >= 1
@@ -380,7 +380,7 @@ def test_application_retrieval_works(client, auth_header_factory):
 
     detail = client.get(
         f'/api/v1/admin/franchise-applications/{application_id}',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
     assert detail.status_code == 200
     assert detail.json()['applicant_name'] == 'Asha Reddy'
@@ -388,7 +388,7 @@ def test_application_retrieval_works(client, auth_header_factory):
     # Also available on franchise detail
     franchise = client.get(
         f'/api/v1/admin/franchises/{FRANCHISE_A}',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
     assert franchise.status_code == 200
     assert len(franchise.json()['applications']) >= 1
@@ -397,7 +397,7 @@ def test_application_retrieval_works(client, auth_header_factory):
 def test_launch_checklist_progress_retrieval_works(client, auth_header_factory):
     response = client.get(
         f'/api/v1/admin/franchises/{FRANCHISE_A}/launch-checklist',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
     assert response.status_code == 200
     items = response.json()
@@ -408,7 +408,7 @@ def test_launch_checklist_progress_retrieval_works(client, auth_header_factory):
     pending = next(i for i in items if not i['is_completed'])
     updated = client.patch(
         f'/api/v1/admin/franchises/{FRANCHISE_A}/launch-checklist/{pending["id"]}',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
         json={'is_completed': True},
     )
     assert updated.status_code == 200

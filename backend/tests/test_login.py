@@ -4,7 +4,7 @@ from tests.conftest import ADMIN_ID, EMPLOYEE_ID, OWNER_ID
 def test_admin_can_login_with_email(client, fake_db):
     response = client.post(
         '/api/v1/auth/login',
-        json={'identifier': 'admin@realstick.in', 'password': 'AdminPass12'},
+        json={'identifier': 'admin@example.com', 'password': 'AdminPass12'},
     )
     assert response.status_code == 200
     body = response.json()
@@ -16,7 +16,7 @@ def test_admin_can_login_with_email(client, fake_db):
 def test_owner_can_login_with_email(client):
     response = client.post(
         '/api/v1/auth/login',
-        json={'identifier': 'owner@realstick.in', 'password': 'OwnerPass12'},
+        json={'identifier': 'owner@example.com', 'password': 'OwnerPass12'},
     )
     assert response.status_code == 200
     assert response.json()['access_token']
@@ -43,7 +43,7 @@ def test_employee_cannot_login_with_email(client):
 def test_employee_cannot_login_with_business_email(client):
     response = client.post(
         '/api/v1/auth/login',
-        json={'identifier': 'employee@realstick.in', 'password': 'EmpPass12'},
+        json={'identifier': 'employee@example.com', 'password': 'EmpPass12'},
     )
     assert response.status_code == 401
 
@@ -80,7 +80,7 @@ def test_employee_me_hides_email_and_shows_user_id(client, auth_header_factory):
 def test_admin_me_shows_email(client, auth_header_factory):
     response = client.get(
         '/api/v1/auth/me',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
-    assert response.json()['email'] == 'admin@realstick.in'
+    assert response.json()['email'] == 'admin@example.com'
     assert response.json().get('login_id') in (None, '')

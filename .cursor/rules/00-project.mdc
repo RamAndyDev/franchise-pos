@@ -1,8 +1,8 @@
 ---
-description: RealStick Enterprise project-wide rules
+description: FranchisePOS project-wide rules
 alwaysApply: true
 ---
-# RealStick Enterprise Rules
+# FranchisePOS Rules
 
 Roles: SYSTEM_ADMIN, FRANCHISE_OWNER, EMPLOYEE.
 

@@ -1,6 +1,6 @@
-# RealStick Enterprise — Phase 1 Bootstrap
+# FranchisePOS
 
-Production-oriented MVP foundation for the RealStick multi-outlet franchise management system.
+Production-oriented MVP for a multi-outlet franchise point-of-sale and operations system.
 
 ## Stack
 - React + TypeScript + Vite
@@ -68,4 +68,4 @@ pytest
 3. Authentication foundation — in progress / complete in this branch
 
 ## Source baseline
-The uploaded `RealStick_POS(1).html` prototype is the functional baseline. This repository replaces its localStorage persistence with a production API/database while preserving its business concepts.
+The uploaded POS HTML prototype (`RealStick_POS(1).html`) is the functional baseline. This repository replaces its localStorage persistence with a production API/database while preserving its business concepts.

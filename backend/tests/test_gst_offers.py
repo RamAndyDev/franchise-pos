@@ -17,19 +17,19 @@ from tests.conftest import (
 
 
 def _admin(auth_header_factory):
-    return auth_header_factory(ADMIN_ID, 'admin@realstick.in')
+    return auth_header_factory(ADMIN_ID, 'admin@example.com')
 
 
 def _owner(auth_header_factory):
-    return auth_header_factory(OWNER_ID, 'owner@realstick.in')
+    return auth_header_factory(OWNER_ID, 'owner@example.com')
 
 
 def _employee(auth_header_factory):
-    return auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in')
+    return auth_header_factory(EMPLOYEE_ID, 'employee@example.com')
 
 
 def _employee_b(auth_header_factory):
-    return auth_header_factory(OWNER_CANDIDATE_ID, 'candidate@realstick.in')
+    return auth_header_factory(OWNER_CANDIDATE_ID, 'candidate@example.com')
 
 
 def _create_offer(client, auth_header_factory, **overrides):

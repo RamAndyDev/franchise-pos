@@ -14,15 +14,15 @@ from tests.conftest import (
 
 
 def _admin(auth_header_factory):
-    return auth_header_factory(ADMIN_ID, 'admin@realstick.in')
+    return auth_header_factory(ADMIN_ID, 'admin@example.com')
 
 
 def _owner(auth_header_factory):
-    return auth_header_factory(OWNER_ID, 'owner@realstick.in')
+    return auth_header_factory(OWNER_ID, 'owner@example.com')
 
 
 def _employee(auth_header_factory):
-    return auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in')
+    return auth_header_factory(EMPLOYEE_ID, 'employee@example.com')
 
 
 def _assign_orange_to_franchise_b(client, auth_header_factory, selling_price: float = 45):

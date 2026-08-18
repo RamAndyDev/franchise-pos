@@ -148,11 +148,11 @@ Responses are explicit whitelists. They never include prices, SKU, metadata, fra
   - Whitelist: `id`, `title`, `caption`, `author_name`, `media_type`, `media_url`, `display_order`
   - Never returns `uploaded_by`, `storage_path`, `franchise_id`, or approval/archive flags
 - GET `/public/contact-options` — configured public contact actions (`phone`, `whatsapp`, `email`, and matching `tel:` / `wa.me` / `mailto` URLs). Missing values are `null`; the API never invents numbers
-- POST `/public/contact` — send a website enquiry to the RealStick team via Resend
+- POST `/public/contact` — send a website enquiry to the FranchisePOS team via Resend
   - Body: `{ "name", "phone", "email", "message", "enquiry_type?", "website?" }`
   - `enquiry_type`: `GENERAL` | `FRANCHISE` | `COMPLAINT` | `FEEDBACK` | `OTHER` (default `GENERAL`)
   - `website` is a honeypot; a non-empty value is rejected
-  - Success: `{ "message": "Thank you. The RealStick team will contact you." }`
+  - Success: `{ "message": "Thank you for contacting FranchisePOS. Our team will get back to you soon." }`
   - Delivery failure (missing config, invalid key, or Resend error): 502 `{ "detail": "Unable to send your enquiry right now. Please try again." }` — never a success payload
   - Does **not** create `franchise_applications` rows
   - Rate limit: 5 requests / hour / IP

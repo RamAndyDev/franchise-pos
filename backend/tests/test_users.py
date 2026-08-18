@@ -12,15 +12,15 @@ from tests.conftest import (
 
 
 def _admin(auth_header_factory):
-    return auth_header_factory(ADMIN_ID, 'admin@realstick.in')
+    return auth_header_factory(ADMIN_ID, 'admin@example.com')
 
 
 def _owner(auth_header_factory):
-    return auth_header_factory(OWNER_ID, 'owner@realstick.in')
+    return auth_header_factory(OWNER_ID, 'owner@example.com')
 
 
 def _employee(auth_header_factory):
-    return auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in')
+    return auth_header_factory(EMPLOYEE_ID, 'employee@example.com')
 
 
 def _create_employee_payload(index: int, franchise_id=None):
@@ -51,7 +51,7 @@ def test_admin_can_list_users(client, auth_header_factory):
     owner = next(item for item in body['items'] if item['id'] == str(OWNER_ID))
     assert owner['franchise_id'] == str(FRANCHISE_A)
     assert owner['franchise_name'] == 'Hyderabad — Main Store'
-    assert owner['email'] == 'owner@realstick.in'
+    assert owner['email'] == 'owner@example.com'
     assert 'password' not in owner
 
 
@@ -114,7 +114,7 @@ def test_employee_cannot_access_another_employee(client, auth_header_factory):
 def test_non_admin_cannot_create_system_admin(client, auth_header_factory):
     payload = {
         'full_name': 'Rogue Admin',
-        'email': 'rogue.admin@realstick.in',
+        'email': 'rogue.admin@example.com',
         'role': 'SYSTEM_ADMIN',
     }
     owner = client.post('/api/v1/admin/users', headers=_owner(auth_header_factory), json=payload)
@@ -155,7 +155,7 @@ def test_admin_can_create_owner(client, auth_header_factory, fake_db):
         headers=_admin(auth_header_factory),
         json={
             'full_name': 'New Owner',
-            'email': 'new.owner.m5@realstick.in',
+            'email': 'new.owner.m5@example.com',
             'phone': '9111111111',
             'role': 'FRANCHISE_OWNER',
             'franchise_id': str(FRANCHISE_B),
@@ -172,7 +172,7 @@ def test_admin_can_create_owner(client, auth_header_factory, fake_db):
     profile = next(p for p in fake_db.tables['profiles'] if p['id'] == body['user']['id'])
     assert profile['role'] == 'FRANCHISE_OWNER'
     assert 'password' not in profile
-    assert any(item['email'] == 'new.owner.m5@realstick.in' for item in fake_db.auth.admin.invites)
+    assert any(item['email'] == 'new.owner.m5@example.com' for item in fake_db.auth.admin.invites)
 
 
 def test_admin_can_modify_owner(client, auth_header_factory):
@@ -211,7 +211,7 @@ def test_admin_can_reset_owner_password(client, auth_header_factory, fake_db):
     body = response.json()
     assert body['password_setup'] == 'recovery_email_sent'
     assert 'password' not in body
-    assert any(item['email'] == 'owner@realstick.in' for item in fake_db.auth.recovery_emails)
+    assert any(item['email'] == 'owner@example.com' for item in fake_db.auth.recovery_emails)
 
 
 def test_only_one_active_owner_per_franchise(client, auth_header_factory, fake_db):
@@ -220,7 +220,7 @@ def test_only_one_active_owner_per_franchise(client, auth_header_factory, fake_d
         headers=_admin(auth_header_factory),
         json={
             'full_name': 'Replacement Owner',
-            'email': 'replacement.m5@realstick.in',
+            'email': 'replacement.m5@example.com',
             'role': 'FRANCHISE_OWNER',
             'franchise_id': str(FRANCHISE_A),
         },
@@ -266,7 +266,7 @@ def test_admin_can_manage_system_admins(client, auth_header_factory, fake_db):
         headers=_admin(auth_header_factory),
         json={
             'full_name': 'Second Admin',
-            'email': 'second.admin@realstick.in',
+            'email': 'second.admin@example.com',
             'role': 'SYSTEM_ADMIN',
         },
     )
@@ -300,7 +300,7 @@ def test_admin_cannot_assign_system_admin_to_franchise(client, auth_header_facto
         headers=_admin(auth_header_factory),
         json={
             'full_name': 'Admin With Franchise',
-            'email': 'admin.franchise@realstick.in',
+            'email': 'admin.franchise@example.com',
             'role': 'SYSTEM_ADMIN',
             'franchise_id': str(FRANCHISE_A),
         },
@@ -543,7 +543,7 @@ def test_first_active_employee_can_be_created(client, auth_header_factory, fake_
         headers=_admin(auth_header_factory),
         json={
             'full_name': 'Franchise B Owner',
-            'email': 'franchise.b.owner@realstick.in',
+            'email': 'franchise.b.owner@example.com',
             'role': 'FRANCHISE_OWNER',
             'franchise_id': str(FRANCHISE_B),
         },
@@ -552,7 +552,7 @@ def test_first_active_employee_can_be_created(client, auth_header_factory, fake_
     owner_id = owner.json()['user']['id']
     response = client.post(
         '/api/v1/owner/employees',
-        headers=auth_header_factory(owner_id, 'franchise.b.owner@realstick.in'),
+        headers=auth_header_factory(owner_id, 'franchise.b.owner@example.com'),
         json={
             'full_name': 'First Hire',
             'login_id': 'EMPFIRST',
@@ -684,11 +684,11 @@ def test_concurrent_employee_creation_cannot_bypass_limit(client, auth_header_fa
 def test_inactive_employee_cannot_access_protected_api(client, auth_header_factory):
     me = client.get(
         '/api/v1/auth/me',
-        headers=auth_header_factory(INACTIVE_ID, 'inactive@realstick.in'),
+        headers=auth_header_factory(INACTIVE_ID, 'inactive@example.com'),
     )
     employees = client.get(
         '/api/v1/owner/employees',
-        headers=auth_header_factory(INACTIVE_ID, 'inactive@realstick.in'),
+        headers=auth_header_factory(INACTIVE_ID, 'inactive@example.com'),
     )
     assert me.status_code == 403
     assert employees.status_code == 403

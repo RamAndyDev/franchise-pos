@@ -75,7 +75,7 @@ def test_public_gallery_sorts_by_display_order(client, fake_db):
 
 
 def test_admin_gallery_create_update_archive_approve(client, fake_db, auth_header_factory):
-    headers = auth_header_factory(ADMIN_ID, 'admin@realstick.in')
+    headers = auth_header_factory(ADMIN_ID, 'admin@example.com')
     created = client.post(
         '/api/v1/admin/gallery',
         headers=headers,
@@ -123,7 +123,7 @@ def test_admin_gallery_create_update_archive_approve(client, fake_db, auth_heade
 
 
 def test_admin_can_create_video_and_upload_image(client, fake_db, auth_header_factory):
-    headers = auth_header_factory(ADMIN_ID, 'admin@realstick.in')
+    headers = auth_header_factory(ADMIN_ID, 'admin@example.com')
     video = client.post(
         '/api/v1/admin/gallery',
         headers=headers,
@@ -155,8 +155,8 @@ def test_admin_can_create_video_and_upload_image(client, fake_db, auth_header_fa
 
 
 def test_owner_and_employee_cannot_manage_gallery(client, auth_header_factory):
-    owner = auth_header_factory(OWNER_ID, 'owner@realstick.in')
-    employee = auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in')
+    owner = auth_header_factory(OWNER_ID, 'owner@example.com')
+    employee = auth_header_factory(EMPLOYEE_ID, 'employee@example.com')
     for headers in (owner, employee):
         listed = client.get('/api/v1/admin/gallery', headers=headers)
         assert listed.status_code == 403

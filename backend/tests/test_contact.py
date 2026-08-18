@@ -182,11 +182,11 @@ def test_contact_options_use_configured_whatsapp(client, monkeypatch):
 
     monkeypatch.setenv('PUBLIC_CONTACT_WHATSAPP', '+91 99999 88888')
     monkeypatch.setenv('PUBLIC_CONTACT_PHONE', '0401234567')
-    monkeypatch.setenv('PUBLIC_CONTACT_EMAIL', 'hello@realstick.in')
+    monkeypatch.setenv('PUBLIC_CONTACT_EMAIL', 'hello@example.com')
     get_settings.cache_clear()
     response = client.get('/api/v1/public/contact-options')
     assert response.status_code == 200
     body = response.json()
     assert body['whatsapp_url'] == 'https://wa.me/919999988888'
     assert body['tel_url'] == 'tel:0401234567'
-    assert body['mailto_url'] == 'mailto:hello@realstick.in'
+    assert body['mailto_url'] == 'mailto:hello@example.com'

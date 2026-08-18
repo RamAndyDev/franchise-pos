@@ -1,4 +1,4 @@
-"""Initial RealStick product categories (seed reference only — not an allow-list)."""
+"""Initial product categories (seed reference only — not an allow-list)."""
 
 from __future__ import annotations
 

@@ -27,7 +27,7 @@ def test_unauthenticated_me_returns_401(client):
 def test_valid_es256_token_accepted(client, auth_header_factory):
     response = client.get(
         '/api/v1/auth/me',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
     assert response.status_code == 200
     assert response.json()['id'] == str(ADMIN_ID)
@@ -37,7 +37,7 @@ def test_invalid_signature_returns_401(client, es256_material):
     # Sign with a different private key while advertising the primary kid.
     token = make_access_token(
         user_id=ADMIN_ID,
-        email='admin@realstick.in',
+        email='admin@example.com',
         private_key=es256_material['rotated_private'],
         kid=es256_material['primary_jwk']['kid'],
         es256_material=es256_material,
@@ -49,7 +49,7 @@ def test_invalid_signature_returns_401(client, es256_material):
 def test_expired_token_returns_401(client, es256_material):
     token = make_access_token(
         user_id=ADMIN_ID,
-        email='admin@realstick.in',
+        email='admin@example.com',
         expires_delta=timedelta(seconds=-10),
         es256_material=es256_material,
     )
@@ -60,7 +60,7 @@ def test_expired_token_returns_401(client, es256_material):
 def test_wrong_issuer_returns_401(client, es256_material):
     token = make_access_token(
         user_id=ADMIN_ID,
-        email='admin@realstick.in',
+        email='admin@example.com',
         issuer='https://evil.example/auth/v1',
         es256_material=es256_material,
     )
@@ -71,7 +71,7 @@ def test_wrong_issuer_returns_401(client, es256_material):
 def test_wrong_audience_returns_401(client, es256_material):
     token = make_access_token(
         user_id=ADMIN_ID,
-        email='admin@realstick.in',
+        email='admin@example.com',
         audience='anon',
         es256_material=es256_material,
     )
@@ -82,7 +82,7 @@ def test_wrong_audience_returns_401(client, es256_material):
 def test_missing_subject_returns_401(client, es256_material):
     token = make_access_token(
         user_id=ADMIN_ID,
-        email='admin@realstick.in',
+        email='admin@example.com',
         include_sub=False,
         es256_material=es256_material,
     )
@@ -119,7 +119,7 @@ def test_unknown_kid_triggers_jwks_refresh(monkeypatch, es256_material, jwks_sta
 
     token = make_access_token(
         user_id=ADMIN_ID,
-        email='admin@realstick.in',
+        email='admin@example.com',
         private_key=es256_material['rotated_private'],
         kid=ROTATED_KID,
         es256_material=es256_material,
@@ -133,12 +133,12 @@ def test_unknown_kid_triggers_jwks_refresh(monkeypatch, es256_material, jwks_sta
 def test_system_admin_me_succeeds(client, auth_header_factory):
     response = client.get(
         '/api/v1/auth/me',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
     assert response.status_code == 200
     body = response.json()
     assert body['id'] == str(ADMIN_ID)
-    assert body['email'] == 'admin@realstick.in'
+    assert body['email'] == 'admin@example.com'
     assert body['full_name'] == 'System Admin'
     assert body['role'] == 'SYSTEM_ADMIN'
     assert body['franchise_id'] is None
@@ -150,7 +150,7 @@ def test_system_admin_me_succeeds(client, auth_header_factory):
 def test_inactive_profile_returns_403(client, auth_header_factory):
     response = client.get(
         '/api/v1/auth/me',
-        headers=auth_header_factory(INACTIVE_ID, 'inactive@realstick.in'),
+        headers=auth_header_factory(INACTIVE_ID, 'inactive@example.com'),
     )
     assert response.status_code == 403
 
@@ -158,7 +158,7 @@ def test_inactive_profile_returns_403(client, auth_header_factory):
 def test_system_admin_can_access_admin_endpoint(client, auth_header_factory):
     response = client.get(
         '/api/v1/auth/test/admin',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
     assert response.status_code == 200
     assert response.json()['role'] == 'SYSTEM_ADMIN'
@@ -167,7 +167,7 @@ def test_system_admin_can_access_admin_endpoint(client, auth_header_factory):
 def test_franchise_owner_denied_admin_endpoint(client, auth_header_factory):
     response = client.get(
         '/api/v1/auth/test/admin',
-        headers=auth_header_factory(OWNER_ID, 'owner@realstick.in'),
+        headers=auth_header_factory(OWNER_ID, 'owner@example.com'),
     )
     assert response.status_code == 403
 
@@ -175,7 +175,7 @@ def test_franchise_owner_denied_admin_endpoint(client, auth_header_factory):
 def test_employee_denied_admin_endpoint(client, auth_header_factory):
     response = client.get(
         '/api/v1/auth/test/admin',
-        headers=auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in'),
+        headers=auth_header_factory(EMPLOYEE_ID, 'employee@example.com'),
     )
     assert response.status_code == 403
 
@@ -183,11 +183,11 @@ def test_employee_denied_admin_endpoint(client, auth_header_factory):
 def test_franchise_owner_cannot_access_another_franchise(client, auth_header_factory):
     allowed = client.get(
         f'/api/v1/auth/test/franchise/{FRANCHISE_A}',
-        headers=auth_header_factory(OWNER_ID, 'owner@realstick.in'),
+        headers=auth_header_factory(OWNER_ID, 'owner@example.com'),
     )
     denied = client.get(
         f'/api/v1/auth/test/franchise/{FRANCHISE_B}',
-        headers=auth_header_factory(OWNER_ID, 'owner@realstick.in'),
+        headers=auth_header_factory(OWNER_ID, 'owner@example.com'),
     )
     assert allowed.status_code == 200
     assert denied.status_code == 403
@@ -196,11 +196,11 @@ def test_franchise_owner_cannot_access_another_franchise(client, auth_header_fac
 def test_employee_cannot_access_another_franchise(client, auth_header_factory):
     allowed = client.get(
         f'/api/v1/auth/test/franchise/{FRANCHISE_A}',
-        headers=auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in'),
+        headers=auth_header_factory(EMPLOYEE_ID, 'employee@example.com'),
     )
     denied = client.get(
         f'/api/v1/auth/test/franchise/{FRANCHISE_B}',
-        headers=auth_header_factory(EMPLOYEE_ID, 'employee@realstick.in'),
+        headers=auth_header_factory(EMPLOYEE_ID, 'employee@example.com'),
     )
     assert allowed.status_code == 200
     assert denied.status_code == 403
@@ -209,7 +209,7 @@ def test_employee_cannot_access_another_franchise(client, auth_header_factory):
 def test_system_admin_can_access_any_franchise(client, auth_header_factory):
     response = client.get(
         f'/api/v1/auth/test/franchise/{uuid4()}',
-        headers=auth_header_factory(ADMIN_ID, 'admin@realstick.in'),
+        headers=auth_header_factory(ADMIN_ID, 'admin@example.com'),
     )
     assert response.status_code == 200
 
@@ -222,7 +222,7 @@ def test_decode_rejects_hs256_token():
     hs_token = pyjwt.encode(
         {
             'sub': str(ADMIN_ID),
-            'email': 'admin@realstick.in',
+            'email': 'admin@example.com',
             'aud': 'authenticated',
             'role': 'authenticated',
             'iss': settings.supabase_jwt_issuer,
